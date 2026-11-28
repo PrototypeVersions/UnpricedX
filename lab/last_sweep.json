@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-11-21T16:16:18-05:00",
-  "dataSig": "events,fundamentals,liquidity,momentum,news,residual,reversal,risk,seasonal,turnover,valuation",
+  "startedAt": "2026-11-28T17:28:44-05:00",
+  "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
   "evaluated": [
     "ridge_all-82743a40",
     "gbm_all-d90c9d52",
@@ -31,14 +31,14 @@
     "factor_book_to_market-eeb0072e",
     "gbm_all_h21-60eeb02c",
     "ridge_all_h21-22dae728",
-    "gbm_all_season_residrev-f2396e50",
-    "gbm_all_season_stmom-f9e44e3a",
-    "gbm_all_season_residrev~no_momentum-b9768fa5",
-    "gbm_all_season_residrev~no_reversal-ca4d67f4",
-    "gbm_all_season_residrev~no_risk-71bd4b3c",
-    "gbm_all_season_residrev~no_momentum~no_risk-7459f7a2",
-    "gbm_all_season_residrev~no_reversal~no_risk-b652cbec",
-    "gbm_all_season_residrev~no_liquidity~no_risk-047d6164"
+    "gbm_all_season_residrev_leadlag-c2485b87",
+    "gbm_all_season_residrev_tow-d66dc2d8",
+    "gbm_all_season_residrev_tow~no_momentum-2f007466",
+    "gbm_all_season_residrev_tow~no_reversal-6ff0a4aa",
+    "gbm_all_season_residrev_tow~no_risk-b9bf6c81",
+    "gbm_all_season_residrev_tow~no_liquidity-fcade249",
+    "gbm_all_season_residrev_tow~no_events-b897f4e9",
+    "gbm_all_season_residrev_tow~no_fundamentals-cd66e055"
   ],
   "holdout": [
     "ens_all-c3743f03"
@@ -46,27 +46,27 @@
   "skipped": [],
   "nullControls": [
     {
-      "at": "2026-11-21T16:31:58-05:00",
+      "at": "2026-11-28T17:44:49-05:00",
       "spec": "ridge_all",
-      "seed": 1795296696,
-      "dataSig": "events,fundamentals,liquidity,momentum,news,residual,reversal,risk,seasonal,turnover,valuation",
-      "icMean": 0.00011076069616478491,
-      "icT": 0.20532833732232741,
-      "netAnnual": -0.028425106778740883,
+      "seed": 1795905866,
+      "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": 3.0726089167355476e-05,
+      "icT": 0.05549510844801448,
+      "netAnnual": -0.05087288096547127,
       "passed": false
     },
     {
-      "at": "2026-11-21T16:32:20-05:00",
+      "at": "2026-11-28T17:45:11-05:00",
       "spec": "gbm_all",
-      "seed": 1795296696,
-      "dataSig": "events,fundamentals,liquidity,momentum,news,residual,reversal,risk,seasonal,turnover,valuation",
-      "icMean": -0.0007787010202736553,
-      "icT": -1.414482992031738,
-      "netAnnual": -0.08889811486005783,
+      "seed": 1795905866,
+      "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": -0.0001084247688030531,
+      "icT": -0.200391163464907,
+      "netAnnual": -0.08456363528966904,
       "passed": false
     }
   ],
-  "finishedAt": "2026-11-21T16:42:55-05:00",
-  "minutes": 28.8,
+  "finishedAt": "2026-11-28T17:55:58-05:00",
+  "minutes": 30.0,
   "champion": "ens_all-c3743f03"
 }
