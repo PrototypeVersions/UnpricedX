@@ -608,6 +608,28 @@ def ind_lead_1w(ctx):
     return pd.DataFrame(res, index=ab.index, columns=ab.columns)
 
 
+# ---------------------------------------------------------------- residual momentum (prices; research 2026-11-29)
+# Own family ("residmom") so that no existing model changes its features at the next refit.
+@feature("resid_mom_12_1", "residmom", +1,
+         "Residual momentum: the stock's return from 12 months to 1 month ago net of market and "
+         "statistical-industry exposure (betas from the year before that window), divided by residual "
+         "volatility over the same earlier year. Slow-moving by construction.",
+         "Blitz, Huij & Martens (2011, J. Empirical Finance 18(3):506-521); Gutierrez & Prinsky (2007)")
+def resid_mom_12_1(ctx):
+    mo = _resid_moments(ctx)
+    r = _ret(ctx)
+    skip, n = 21, 231                               # window: sessions t-251 .. t-21
+    mp = int(n * 0.85)
+    rsum = r.rolling(n, min_periods=mp).sum().shift(skip)
+    msum = mo["m"].rolling(n, min_periods=mp).sum().shift(skip)
+    xsum = mo["x"].where(r.notna()).rolling(n, min_periods=mp).sum().shift(skip)
+    lag = n + skip                                  # betas from the 252 sessions ending at t-252, before the window
+    bm, bx, ve = mo["bm"].shift(lag), mo["bx"].shift(lag), mo["var_e"].shift(lag)
+    e = rsum - bm.mul(msum, axis=0) - bx * xsum
+    sd = np.sqrt(ve.where(ve > 0) * n)
+    return e / sd
+
+
 def compute(ctx: Context, names: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
     for n in names:

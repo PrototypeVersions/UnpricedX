@@ -281,3 +281,23 @@ Run by ops request `rules` on the real store (`lab/rules/last_run.json`, four `r
 - **Consequences.** No second paper portfolio. The current paper portfolio, gates, eras and promotion are unchanged.
   The development trial count rises by four (102 → 106), which slightly raises the IC bar for later models.
   These rules are not re-tuned; a future rule idea needs its own pre-registered entry here.
+
+## 2026-11-29: residual momentum and a fast/slow ensemble (proposal, PR from the weekly research session)
+- **What.** One feature in a new family, `residmom` (`resid_mom_12_1`: return from 12 months to 1 month ago net of market
+  and statistical-industry exposure, betas and residual volatility from the year *before* that window, divided by
+  residual volatility). Two queued specs: `gbm_all_season_residrev_tow_residmom` (the best development model by net
+  long-short, `gbm_all_season_residrev_tow`, plus this feature) and `ens_fast_slow` (equal-weight z-score ensemble of
+  `gbm_all_season_residrev_tow` and a slow gbm on momentum, risk, fundamentals, valuation, `season_amn` and
+  `resid_mom_12_1`; both members on the 5-session target, so the walk-forward purge is the same as for any h5 model).
+  Two new trials.
+- **Why.** Costs, not ranking skill, are the binding problem: dev IC t ≈ 6 but net long-short +3.5%/yr at 77% turnover,
+  PSR 0.77 < 0.95; the 2026-11-23 rules trial showed that trading the same ranks more slowly loses more gross return than
+  it saves. Residual momentum is slow and is published as about twice as profitable, risk-adjusted, as total-return
+  momentum (Blitz, Huij & Martens 2011), which fails here. Blending a fast with a slow signal is the textbook cost lever
+  (Gârleanu & Pedersen 2013; Novy-Marx & Velikov 2016).
+- **Mixed-horizon ensembles were considered and not used**: the walk-forward purge uses the ensemble's own horizon, so an
+  h21 member inside an h5 ensemble would train on labels that overlap the test block. Not needed here; noted for later.
+- **New family**, so no existing model's features change. As before, the data signature gains `residmom`, so the next
+  sweep re-scores the pre-registered specs on it (re-scores, not trials) and gives the provisional champion its usual
+  holdout look.
+- **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.

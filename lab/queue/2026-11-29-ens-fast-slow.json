@@ -1,0 +1,44 @@
+{
+ "name": "ens_fast_slow",
+ "kind": "ensemble",
+ "horizon": 5,
+ "members": [
+  {
+   "name": "gbm_all_season_residrev_tow",
+   "kind": "gbm",
+   "families": [
+    "momentum",
+    "reversal",
+    "risk",
+    "liquidity",
+    "events",
+    "fundamentals",
+    "valuation"
+   ],
+   "features": [
+    "season_amn",
+    "resid_rev_1m",
+    "nr_freq_1m",
+    "pr_freq_1m"
+   ],
+   "horizon": 5
+  },
+  {
+   "name": "gbm_slow_residmom",
+   "kind": "gbm",
+   "families": [
+    "momentum",
+    "risk",
+    "fundamentals",
+    "valuation"
+   ],
+   "features": [
+    "season_amn",
+    "resid_mom_12_1"
+   ],
+   "horizon": 5
+  }
+ ],
+ "notes": "Hypothesis: the edge is real but fast (mostly one-week reversal) and the rules trial of 2026-11-23 showed that trading the same ranks more slowly loses more gross return than it saves in costs. A different lever is to blend the fast signal with a slower, partly independent one, so that the combined ranks change less from week to week while each part keeps its own alpha. Garleanu & Pedersen (2013, J. Finance 68(6):2309-2340): with trading costs the optimal portfolio weights signals by how slowly they decay; Novy-Marx & Velikov (2016, RFS 29(1):104-147): combining a high-turnover strategy with a low-turnover one cuts cost per unit of alpha; Blitz, Hanauer, Honarvar, Huisman & van Vliet (2023, Financial Analysts Journal 79(4):96-117): short-term signals rarely survive costs alone but a multi-signal composite with cost-aware trading keeps positive net alpha. Members (equal-weight average of per-date z-scores, both trained on the 5-session target so the walk-forward purge is unchanged): the fast member is exactly gbm_all_season_residrev_tow (best development net long-short, +3.5%/yr, turnover 77%); the slow member is a gbm on families momentum, risk, fundamentals and valuation plus season_amn and resid_mom_12_1, with no reversal, liquidity, earnings-event or tug-of-war features (nothing that is a function of the last month's price path except max_1m). Success: net long-short above +3.5%/yr with turnover clearly below 77% (say under 65%) and dev IC t above 4, ideally PSR >= 0.95. Failure: net no better than the fast member alone, i.e. the slow member only dilutes. Counts as one trial; the slow member is not evaluated on its own.",
+ "proposedBy": "ai-research-2026-11-29"
+}
