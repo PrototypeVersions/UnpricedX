@@ -1,0 +1,23 @@
+{
+ "name": "gbm_all_season_residrev_tow_residmom",
+ "kind": "gbm",
+ "families": [
+  "momentum",
+  "reversal",
+  "risk",
+  "liquidity",
+  "events",
+  "fundamentals",
+  "valuation"
+ ],
+ "features": [
+  "season_amn",
+  "resid_rev_1m",
+  "nr_freq_1m",
+  "pr_freq_1m",
+  "resid_mom_12_1"
+ ],
+ "horizon": 5,
+ "notes": "Hypothesis: total-return momentum fails in our sample (factor_mom_12_1 dev IC t 1.44, net long-short -2.0%/yr) partly because winners over the past year are mostly the stocks with the highest exposure to whatever the market and its industries did, so the signal swings with factor exposures and crashes when they reverse. Blitz, Huij & Martens (2011, J. Empirical Finance 18(3):506-521) rank on residual returns instead and report risk-adjusted profits about twice as large as total-return momentum, more consistent over time and less concentrated in the extremes; Gutierrez & Prinsky (2007, J. Financial Markets) find abnormal-return momentum does not reverse. Mechanism: underreaction to firm-specific news. It is slow-moving (a 231-session window), so it can add return without adding turnover, which is the binding problem: the best model gbm_all_season_residrev_tow has dev IC t 6.03 but net long-short +3.5%/yr at 77% turnover, PSR 0.77 < 0.95. resid_mom_12_1 = residual return over sessions t-251..t-21 after market and statistical-industry exposure, betas and residual volatility from the 252 sessions before that window (so no in-window fitting), divided by residual volatility. New family 'residmom' (no existing model changes). Comparison: identical to gbm_all_season_residrev_tow except for this one feature. Success: net long-short above +3.5%/yr with turnover no higher and dev IC t at least 6.0, ideally passing the gates. Failure: no net gain, or IC gain only with higher turnover. Risks: needs two years of history so it is missing for young stocks; at a five-session horizon a 12-month signal may carry little information; survivor-only history flatters momentum less than reversal but is still a bias.",
+ "proposedBy": "ai-research-2026-11-29"
+}
