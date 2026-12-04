@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
   pages: write
   id-token: write
 
@@ -41,6 +42,18 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # deploy-pages looks the artifact up once, about a second after the upload; GitHub's artifact
+      # listing can lag behind the upload, which failed three deploys on 2026-12-03 ("Found 0 artifact(s)").
+      - name: Wait until the uploaded artifact is listed
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 30); do
+            n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/artifacts?name=github-pages" --jq .total_count || echo 0)
+            if [ "$n" -ge 1 ]; then echo "artifact listed after $i check(s)"; exit 0; fi
+            sleep 5
+          done
+          echo "::warning::artifact still not listed after 150 s; trying the deploy anyway"
       - name: Deploy site
         id: deployment
         uses: actions/deploy-pages@v4
