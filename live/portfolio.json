@@ -1,128 +1,86 @@
 {
   "startingCash": 1000.0,
-  "cash": 17.772897,
+  "cash": 9.455899,
   "positions": {
-    "MU": {
-      "dollars": 99.936,
-      "anchor": 823.0,
-      "entrySession": "2026-11-04",
-      "lastValue": 87.369322,
-      "lastPrice": 719.51001
-    },
-    "VLO": {
-      "dollars": 85.53382394191877,
-      "anchor": 317.760009765625,
-      "entrySession": "2026-11-25",
-      "lastValue": 96.020974,
-      "lastPrice": 356.720001
-    },
-    "STX": {
-      "dollars": 85.53382394191877,
-      "anchor": 454.29998779296875,
-      "entrySession": "2026-11-25",
-      "lastValue": 108.706848,
-      "lastPrice": 577.380005
-    },
-    "WSM": {
-      "dollars": 95.88425559185004,
-      "anchor": 249.92999267578125,
-      "entrySession": "2026-11-18",
-      "lastValue": 73.66357,
-      "lastPrice": 192.009995
-    },
-    "LRCX": {
-      "dollars": 99.936,
-      "anchor": 227.7899932861328,
-      "entrySession": "2026-11-04",
-      "lastValue": 87.353517,
-      "lastPrice": 199.110001
-    },
     "CASY": {
       "dollars": 85.53382394191877,
       "anchor": 691.75,
       "entrySession": "2026-11-25",
-      "lastValue": 86.783908,
-      "lastPrice": 701.859985
+      "lastValue": 87.863364,
+      "lastPrice": 710.590027
     },
-    "MPC": {
-      "dollars": 85.53382394191877,
-      "anchor": 345.010009765625,
-      "entrySession": "2026-11-25",
-      "lastValue": 93.896057,
-      "lastPrice": 378.73999
-    },
-    "HPQ": {
-      "dollars": 85.53382394191877,
-      "anchor": 29.950000762939453,
-      "entrySession": "2026-11-25",
-      "lastValue": 90.760097,
-      "lastPrice": 31.780001
+    "CTAS": {
+      "dollars": 92.05039452064689,
+      "anchor": 216.4600067138672,
+      "entrySession": "2026-12-03",
+      "lastValue": 92.871131,
+      "lastPrice": 218.389999
     },
     "EBAY": {
       "dollars": 95.88425559185004,
       "anchor": 118.30500030517578,
       "entrySession": "2026-11-18",
-      "lastValue": 88.383233,
-      "lastPrice": 109.050003
+      "lastValue": 87.037827,
+      "lastPrice": 107.389999
     },
-    "NTAP": {
-      "dollars": 85.53382394191877,
-      "anchor": 155.25999450683594,
-      "entrySession": "2026-11-25",
-      "lastValue": 92.304476,
-      "lastPrice": 167.550003
+    "ADBE": {
+      "dollars": 92.05039452064689,
+      "anchor": 215.66000366210938,
+      "entrySession": "2026-12-03",
+      "lastValue": 92.968079,
+      "lastPrice": 217.809998
+    },
+    "CL": {
+      "dollars": 92.05039452064689,
+      "anchor": 97.73999786376953,
+      "entrySession": "2026-12-03",
+      "lastValue": 92.728483,
+      "lastPrice": 98.459999
+    },
+    "WST": {
+      "dollars": 92.05039452064689,
+      "anchor": 360.94000244140625,
+      "entrySession": "2026-12-03",
+      "lastValue": 93.282184,
+      "lastPrice": 365.769989
+    },
+    "FIVE": {
+      "dollars": 92.05039452064689,
+      "anchor": 217.0,
+      "entrySession": "2026-12-03",
+      "lastValue": 90.765083,
+      "lastPrice": 213.970001
+    },
+    "ROST": {
+      "dollars": 92.05039452064689,
+      "anchor": 203.75,
+      "entrySession": "2026-12-03",
+      "lastValue": 93.432844,
+      "lastPrice": 206.809998
+    },
+    "GWW": {
+      "dollars": 92.05039452064689,
+      "anchor": 1431.9300537109375,
+      "entrySession": "2026-12-03",
+      "lastValue": 93.147078,
+      "lastPrice": 1448.98999
+    },
+    "WSM": {
+      "dollars": 92.05039452064689,
+      "anchor": 189.8800048828125,
+      "entrySession": "2026-12-03",
+      "lastValue": 93.538671,
+      "lastPrice": 192.949997
     }
   },
-  "pending": {
-    "model": "ens_all-c3743f03",
-    "decidedFrom": "2026-12-02",
-    "decidedAt": "2026-12-02T17:47:53-05:00",
-    "executeSession": "2026-12-03",
-    "targets": [
-      "EBAY",
-      "CASY",
-      "WSM",
-      "CTAS",
-      "CL",
-      "WST",
-      "FIVE",
-      "GWW",
-      "ADBE",
-      "ROST"
-    ],
-    "maxPerSector": 3,
-    "sectors": {
-      "EBAY": 12,
-      "CASY": 4,
-      "WSM": 7,
-      "CTAS": 4,
-      "CL": 4,
-      "WST": 19,
-      "FIVE": 8,
-      "GWW": 17,
-      "ADBE": 18,
-      "ROST": 13
-    },
-    "costBps": {
-      "EBAY": 10.0,
-      "CASY": 10.0,
-      "WSM": 10.0,
-      "CTAS": 10.0,
-      "CL": 10.0,
-      "WST": 10.0,
-      "FIVE": 10.0,
-      "GWW": 10.0,
-      "ADBE": 6.0,
-      "ROST": 10.0
-    }
-  },
-  "equity": 923.0149,
+  "pending": null,
+  "equity": 927.090643,
   "benchmark": {
     "symbol": "SPY",
     "dollars": 1000.0,
     "anchor": 762.989990234375,
     "startSession": "2026-11-04",
-    "value": 968.374415
+    "value": 968.793827
   },
   "curve": [
     {
@@ -229,11 +187,16 @@
       "session": "2026-12-02",
       "equity": 923.0149,
       "spy": 968.374415
+    },
+    {
+      "session": "2026-12-03",
+      "equity": 927.090643,
+      "spy": 968.793827
     }
   ],
-  "rebalances": 4,
-  "lastRebalanceSession": "2026-11-25",
-  "sessionsSinceRebalance": 4,
-  "markedAt": "2026-12-02T17:47:53-05:00",
+  "rebalances": 5,
+  "lastRebalanceSession": "2026-12-03",
+  "sessionsSinceRebalance": 0,
+  "markedAt": "2026-12-03T19:16:37-05:00",
   "startSession": "2026-11-04"
 }
