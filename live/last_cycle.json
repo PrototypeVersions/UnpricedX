@@ -1,55 +1,55 @@
 {
-  "session": "2026-12-03",
-  "startedAt": "2026-12-03T19:09:09-05:00",
+  "session": "2026-12-04",
+  "startedAt": "2026-12-04T19:08:41-05:00",
   "prices": {
-    "requested": 1063,
+    "requested": 1061,
     "new": 0,
-    "refetched": 8,
-    "appended": 1051,
+    "refetched": 10,
+    "appended": 1047,
     "failed": [],
-    "rows": 16848719,
-    "lastDate": "2026-12-03"
+    "rows": 16849776,
+    "lastDate": "2026-12-04"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-02"
+        "2026-12-03"
       ],
       "absent": [],
       "pending": [
-        "2026-12-03"
+        "2026-12-04"
       ]
     },
-    "submissions": 36,
-    "facts": 11,
-    "fundamentalRows": 104162,
-    "at": "2026-12-03T19:16:07-05:00"
+    "submissions": 44,
+    "facts": 10,
+    "fundamentalRows": 104172,
+    "at": "2026-12-04T19:16:35-05:00"
   },
   "coverage": 1.0,
   "llm": {
     "enabled": true,
-    "eligible": 7,
-    "read": 7,
+    "eligible": 16,
+    "read": 16,
     "deferredForTime": 0,
-    "inputTokens": 102119,
-    "outputTokens": 2416,
+    "inputTokens": 257552,
+    "outputTokens": 5534,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 13,
+  "newScores": 21,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-03",
-    "file": "live/snapshots/2026/2026-12-03.json.gz",
-    "sha256": "a007b1c8935be18b02e81e594907a97a1f3e93c2de7d4b488beead09ea6e5c4e",
-    "prevHash": "f1ee8bb00d29f4cd4082bd2376f500c3eb5e5c06dc37f8469b5f0da4f22c2102",
-    "decidedAt": "2026-12-03T19:16:37-05:00",
-    "entrySession": "2026-12-04"
+    "session": "2026-12-04",
+    "file": "live/snapshots/2026/2026-12-04.json.gz",
+    "sha256": "a0723358d59ee5635ff28bafc3632e1b133558e758c0c8e1099b5c560520d5ac",
+    "prevHash": "a007b1c8935be18b02e81e594907a97a1f3e93c2de7d4b488beead09ea6e5c4e",
+    "decidedAt": "2026-12-04T19:17:29-05:00",
+    "entrySession": "2026-12-07"
   },
-  "trades": 15,
+  "trades": 0,
   "status": "published"
 }
