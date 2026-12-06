@@ -301,3 +301,29 @@ Run by ops request `rules` on the real store (`lab/rules/last_run.json`, four `r
   sweep re-scores the pre-registered specs on it (re-scores, not trials) and gives the provisional champion its usual
   holdout look.
 - **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.
+
+## 2026-12-06: cash-based operating profitability and a fixed-sign quality composite (proposal, PR from the weekly research session)
+- **What.** One feature in a new family, `cashprof` (`cbop_assets`: trailing-twelve-month operating income plus operating
+  cash flow minus net income, over total assets; first-reported XBRL values, effective the session after the filing). Two
+  queued specs: `factor_cbop_assets` (the feature alone with its literature sign, a benchmark) and `ens_quality`
+  (equal-weight z-score average of the fixed-sign factors `cbop_assets`, `gp_assets`, `accruals`, `issuance`; nothing is
+  fitted). Two new trials.
+- **Why.** The learned models rank stocks but lose the edge to ~77% turnover, and their after-cost long-short is unstable
+  between weekly re-runs of the same spec (`gbm_all`: from −3.7% to +2.1% a year over the last five sweeps, as refit blocks
+  and the sampled training dates move with each new week). The fixed-sign fundamentals factors are the only signals that are
+  positive after costs in every sweep (`factor_gp_assets` +3.2% to +3.9% a year, PSR 0.95–0.98, IC t ≈ 3.3, just under the
+  bar), but gross profit is tagged by only ~55% of filers. Cash-based operating profitability subsumes accruals and beats
+  accrual-based profitability (Ball, Gerakos, Linnainmaa & Nikolaev 2016, JFE), and the proxy covers ~78% of filer-quarters;
+  quality composites are more reliable than their parts (Asness, Frazzini & Pedersen 2019).
+- **Proxy, stated plainly.** The paper builds the measure from balance-sheet working-capital changes and adds back R&D. We
+  have the cash flow statement, so the numerator is operating income + CFO − net income: CFO − NI removes accruals, and
+  operating income in place of net income undoes interest, taxes and non-operating items. It does not add back R&D and
+  scales by current, not lagged, assets.
+- **Shared code.** `_fund_matrix` gains an optional `frame` argument (default unchanged; regression test). The synthetic
+  market gains `operating_income_ttm` and `cfo_ttm` columns derived from existing values, with no new random draws.
+- **Test fix.** `tests/test_research_2026_11_29.py` looked for its specs only in `lab/queue/`; the 2026-12-05 sweep moved them
+  to `lab/queue/done/`, so the test failed on main (workflow commits do not trigger CI, so nothing showed it). It now looks in
+  both places; the assertions are unchanged.
+- **New family**, so no existing model's features change. As before, the data signature gains `cashprof`, so the next sweep
+  re-scores the pre-registered specs on it (re-scores, not trials) and gives the provisional champion its usual holdout look.
+- **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.

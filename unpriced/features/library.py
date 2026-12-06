@@ -274,11 +274,13 @@ FUND_FIELDS = ["gp_assets", "asset_growth", "sales_growth", "accruals", "roe", "
                "net_income_ttm", "equity", "revenue_ttm", "shares_out"]
 
 
-def _fund_matrix(ctx: Context, col: str) -> pd.DataFrame:
+def _fund_matrix(ctx: Context, col: str, frame: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Session x ticker matrix of one fundamentals column, effective the session after the filing.
+    `frame` lets a feature pass the fundamentals table with a derived row-level column added."""
     key = f"fund_{col}"
     if key in ctx.extras:
         return ctx.extras[key]
-    f = ctx.fundamentals
+    f = ctx.fundamentals if frame is None else frame
     out = pd.DataFrame(np.nan, index=ctx.dates, columns=ctx.tickers)
     if f is None or f.empty or col not in f:
         ctx.extras[key] = out
@@ -628,6 +630,31 @@ def resid_mom_12_1(ctx):
     e = rsum - bm.mul(msum, axis=0) - bx * xsum
     sd = np.sqrt(ve.where(ve > 0) * n)
     return e / sd
+
+
+# ---------------------------------------------------------------- cash-based operating profitability (SEC XBRL; research 2026-12-06)
+# Own family ("cashprof") so that no existing model changes its features at the next refit.
+def _cash_op_assets(f: pd.DataFrame) -> pd.Series:
+    """Row level: (operating income + operating cash flow - net income) / total assets, all from the same
+    filing. CFO - NI removes the accruals from earnings; adding operating income back in place of net income
+    undoes interest, taxes and non-operating items, so the numerator is unlevered, pre-tax operating cash flow."""
+    need = ["operating_income_ttm", "cfo_ttm", "net_income_ttm", "assets"]
+    if f is None or f.empty or any(c not in f for c in need):
+        return pd.Series(np.nan, index=getattr(f, "index", None), dtype="float64")
+    assets = f["assets"].where(f["assets"] > 0)
+    return (f["operating_income_ttm"] + f["cfo_ttm"] - f["net_income_ttm"]) / assets
+
+
+@feature("cbop_assets", "cashprof", +1,
+         "Cash-based operating profitability: trailing-twelve-month operating income plus operating cash flow "
+         "minus net income (operating profit with its accruals removed, before interest and taxes), over total "
+         "assets. First-reported values, effective the session after the filing.",
+         "Ball, Gerakos, Linnainmaa & Nikolaev (2016, JFE 121(1):28-45)")
+def cbop_assets(ctx):
+    f = ctx.fundamentals
+    if f is None or f.empty:
+        return pd.DataFrame(np.nan, index=ctx.dates, columns=ctx.tickers)
+    return _fund_matrix(ctx, "cbop_assets", frame=f.assign(cbop_assets=_cash_op_assets(f)))
 
 
 def compute(ctx: Context, names: list[str]) -> dict[str, pd.DataFrame]:

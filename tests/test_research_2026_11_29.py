@@ -79,7 +79,8 @@ def test_residual_momentum_needs_two_years_and_uses_no_future_data():
 
 
 def _queued(name):
-    for f in (ROOT / "lab" / "queue").glob("2026-11-29-*.json"):
+    q = ROOT / "lab" / "queue"     # the Saturday sweep moves evaluated specs to queue/done/
+    for f in [*q.glob("2026-11-29-*.json"), *(q / "done").glob("2026-11-29-*.json")]:
         spec = json.loads(f.read_text())
         if spec["name"] == name:
             return spec
