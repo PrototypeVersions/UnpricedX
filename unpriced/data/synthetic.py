@@ -156,6 +156,9 @@ class SyntheticMarket:
                     "issuance": rng.normal(0.01, 0.02), "sue": rng.normal(0, 1),
                 })
         fundamentals = pd.DataFrame(q_rows)
+        # derived without new random draws, so every other synthetic value is unchanged
+        fundamentals["operating_income_ttm"] = fundamentals["net_income_ttm"] * 1.3
+        fundamentals["cfo_ttm"] = fundamentals["net_income_ttm"] - fundamentals["accruals"] * fundamentals["assets"]
 
         self.tables = {"prices": prices, "sec_tickers": tick_table, "sec_meta": meta, "sec_filings": filings,
                        "fundamentals": fundamentals}

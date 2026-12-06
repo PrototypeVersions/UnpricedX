@@ -1,0 +1,37 @@
+{
+ "name": "ens_quality",
+ "kind": "ensemble",
+ "horizon": 5,
+ "members": [
+  {
+   "name": "factor_cbop_assets",
+   "kind": "factor",
+   "factor": "cbop_assets",
+   "sign": 1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_gp_assets",
+   "kind": "factor",
+   "factor": "gp_assets",
+   "sign": 1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_accruals",
+   "kind": "factor",
+   "factor": "accruals",
+   "sign": -1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_issuance",
+   "kind": "factor",
+   "factor": "issuance",
+   "sign": -1,
+   "horizon": 5
+  }
+ ],
+ "notes": "Hypothesis: an equal-weight composite of fixed-sign, slow quality signals clears the IC bar that each fails alone, while keeping turnover near 5% so that costs barely matter. Evidence here: every learned model ranks stocks (dev IC t 5-6) but loses its edge to costs at ~77% turnover, and its net long-short is unstable between weekly re-runs of the same spec (gbm_all: -3.7% to +2.1%/yr across the last five sweeps, as refit blocks and sampled training dates shift), whereas fixed-sign fundamentals factors are stable and positive after costs: gp_assets +3.7%/yr (PSR 0.97, IC t 3.27), accruals +2.9% (PSR 0.91, IC t 2.22), issuance +1.6% (PSR 0.75, IC t 1.02). Members, all with their literature signs and no fitting: cbop_assets (+, Ball et al. 2016, JFE), gp_assets (+, Novy-Marx 2013, JFE), accruals (-, Sloan 1996, Accounting Review), net share issuance (-, Pontiff & Woodgate 2008, JF). Composites of quality signals are more reliable than their parts (Asness, Frazzini & Pedersen 2019, Review of Accounting Studies 24(1):34-112, 'Quality minus junk'); low-turnover anomalies survive costs almost intact (Novy-Marx & Velikov 2016, RFS 29(1):104-147). Each member is z-scored by date and averaged (missing values count as neutral), so a firm without a gross-profit tag is still ranked by the others. gp_assets and accruals partly overlap cbop_assets; they are kept because gp_assets is the best-measured signal where it exists and the composite is fixed in advance rather than chosen after seeing factor_cbop_assets. Success: dev IC t above the bar (~3.5) with PSR >= 0.95, positive net long-short and turnover under 10% (passing the development gate). Failure: IC t no better than factor_gp_assets alone. Whatever the result, the composite is not re-weighted or pruned on these numbers; a different composite needs its own entry.",
+ "proposedBy": "ai-research-2026-12-06"
+}
