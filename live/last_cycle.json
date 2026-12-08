@@ -1,54 +1,54 @@
 {
-  "session": "2026-12-04",
-  "startedAt": "2026-12-04T19:08:41-05:00",
+  "session": "2026-12-07",
+  "startedAt": "2026-12-07T19:08:54-05:00",
   "prices": {
-    "requested": 1061,
-    "new": 0,
-    "refetched": 10,
-    "appended": 1047,
+    "requested": 1064,
+    "new": 1,
+    "refetched": 0,
+    "appended": 1059,
     "failed": [],
-    "rows": 16849776,
-    "lastDate": "2026-12-04"
+    "rows": 16918720,
+    "lastDate": "2026-12-07"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-03"
+        "2026-12-04"
       ],
       "absent": [],
       "pending": [
-        "2026-12-04"
+        "2026-12-07"
       ]
     },
-    "submissions": 44,
+    "submissions": 42,
     "facts": 10,
-    "fundamentalRows": 104172,
-    "at": "2026-12-04T19:16:35-05:00"
+    "fundamentalRows": 104362,
+    "at": "2026-12-07T19:18:36-05:00"
   },
-  "coverage": 1.0,
+  "coverage": 0.999,
   "llm": {
     "enabled": true,
-    "eligible": 16,
-    "read": 16,
+    "eligible": 2,
+    "read": 2,
     "deferredForTime": 0,
-    "inputTokens": 257552,
-    "outputTokens": 5534,
+    "inputTokens": 28728,
+    "outputTokens": 778,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 21,
+  "newScores": 23,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-04",
-    "file": "live/snapshots/2026/2026-12-04.json.gz",
-    "sha256": "a0723358d59ee5635ff28bafc3632e1b133558e758c0c8e1099b5c560520d5ac",
-    "prevHash": "a007b1c8935be18b02e81e594907a97a1f3e93c2de7d4b488beead09ea6e5c4e",
-    "decidedAt": "2026-12-04T19:17:29-05:00",
-    "entrySession": "2026-12-07"
+    "session": "2026-12-07",
+    "file": "live/snapshots/2026/2026-12-07.json.gz",
+    "sha256": "3957f7e7d01781f27fa03e211b7b503fc32501413ce603c6211e418e79a436e4",
+    "prevHash": "a0723358d59ee5635ff28bafc3632e1b133558e758c0c8e1099b5c560520d5ac",
+    "decidedAt": "2026-12-07T19:19:01-05:00",
+    "entrySession": "2026-12-08"
   },
   "trades": 0,
   "status": "published"
