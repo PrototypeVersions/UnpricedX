@@ -1,14 +1,14 @@
 {
-  "session": "2026-12-08",
-  "startedAt": "2026-12-08T18:49:15-05:00",
+  "session": "2026-12-09",
+  "startedAt": "2026-12-09T18:22:48-05:00",
   "prices": {
     "requested": 1063,
     "new": 0,
-    "refetched": 5,
-    "appended": 1055,
+    "refetched": 3,
+    "appended": 1056,
     "failed": [],
-    "rows": 16919780,
-    "lastDate": "2026-12-08"
+    "rows": 16920839,
+    "lastDate": "2026-12-09"
   },
   "sec": {
     "enabled": true,
@@ -16,15 +16,15 @@
     "indexDays": {
       "read": [],
       "absent": [
-        "2026-12-07"
+        "2026-12-08"
       ],
       "pending": [
-        "2026-12-08"
+        "2026-12-09"
       ]
     },
     "submissions": 0,
     "facts": 0,
-    "at": "2026-12-08T18:51:53-05:00"
+    "at": "2026-12-09T18:25:19-05:00"
   },
   "coverage": 1.0,
   "llm": {
@@ -37,17 +37,17 @@
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 23,
+  "newScores": 24,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-08",
-    "file": "live/snapshots/2026/2026-12-08.json.gz",
-    "sha256": "352ac6d3d9fc7f2e9286d1fcc36ffa34b61a5137b1fdb4c7a09ebc95e28de5aa",
-    "prevHash": "3957f7e7d01781f27fa03e211b7b503fc32501413ce603c6211e418e79a436e4",
-    "decidedAt": "2026-12-08T18:52:16-05:00",
-    "entrySession": "2026-12-09"
+    "session": "2026-12-09",
+    "file": "live/snapshots/2026/2026-12-09.json.gz",
+    "sha256": "6cead185137e411eea2510873f475b4c2f5cf249001f986c0f512d0f231c301d",
+    "prevHash": "352ac6d3d9fc7f2e9286d1fcc36ffa34b61a5137b1fdb4c7a09ebc95e28de5aa",
+    "decidedAt": "2026-12-09T18:25:40-05:00",
+    "entrySession": "2026-12-10"
   },
   "trades": 0,
   "status": "published"
