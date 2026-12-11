@@ -59,3 +59,15 @@
 {"session": "2026-12-03", "ticker": "ROST", "side": "BUY", "dollars": 92.0504, "price": 203.75, "costDollars": 0.0921, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-02"}
 {"session": "2026-12-03", "ticker": "GWW", "side": "BUY", "dollars": 92.0504, "price": 1431.930054, "costDollars": 0.0921, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-02"}
 {"session": "2026-12-03", "ticker": "WSM", "side": "BUY", "dollars": 19.204, "price": 189.880005, "costDollars": 0.0192, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-02"}
+{"session": "2026-12-10", "ticker": "CL", "side": "SELL", "dollars": 92.8132, "price": 98.550003, "costDollars": 0.1578, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "EXPD", "side": "BUY", "dollars": 90.5769, "price": 202.539993, "costDollars": 0.0906, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "AMD", "side": "BUY", "dollars": 90.5769, "price": 429.600006, "costDollars": 0.0543, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "CTAS", "side": "SELL", "dollars": 94.7337, "price": 222.770004, "costDollars": 0.161, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "MPC", "side": "BUY", "dollars": 90.5769, "price": 361.910004, "costDollars": 0.0543, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "WSM", "side": "SELL", "dollars": 90.6882, "price": 187.070007, "costDollars": 0.1542, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "CAH", "side": "BUY", "dollars": 90.5769, "price": 265.630005, "costDollars": 0.0906, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "ORCL", "side": "BUY", "dollars": 90.5769, "price": 99.07, "costDollars": 0.0543, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "FIVE", "side": "SELL", "dollars": 83.3756, "price": 196.550003, "costDollars": 0.1417, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "GEV", "side": "BUY", "dollars": 90.5769, "price": 721.890015, "costDollars": 0.0543, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "CASY", "side": "SELL", "dollars": 91.6013, "price": 740.820007, "costDollars": 0.1557, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-10", "ticker": "GWW", "side": "SELL", "dollars": 93.0854, "price": 1448.030029, "costDollars": 0.1582, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}

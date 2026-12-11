@@ -1,13 +1,13 @@
 {
-  "lastSession": "2026-12-09",
-  "lastRunAt": "2026-12-09T18:25:40-05:00",
-  "lastSnapshot": "live/snapshots/2026/2026-12-09.json.gz",
-  "entrySession": "2026-12-10",
+  "lastSession": "2026-12-10",
+  "lastRunAt": "2026-12-10T19:12:11-05:00",
+  "lastSnapshot": "live/snapshots/2026/2026-12-10.json.gz",
+  "entrySession": "2026-12-11",
   "champion": "ens_all-c3743f03",
   "championStatus": "provisional",
   "coverage": 1.0,
   "secEnabled": true,
   "llmEnabled": true,
-  "dataLastDate": "2026-12-09",
+  "dataLastDate": "2026-12-10",
   "lastError": null
 }
