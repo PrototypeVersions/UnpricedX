@@ -1,14 +1,14 @@
 {
-  "session": "2026-12-10",
-  "startedAt": "2026-12-10T19:09:21-05:00",
+  "session": "2026-12-11",
+  "startedAt": "2026-12-11T19:09:33-05:00",
   "prices": {
-    "requested": 1061,
+    "requested": 1060,
     "new": 0,
-    "refetched": 9,
-    "appended": 1048,
+    "refetched": 11,
+    "appended": 1045,
     "failed": [],
-    "rows": 16921896,
-    "lastDate": "2026-12-10"
+    "rows": 16922952,
+    "lastDate": "2026-12-11"
   },
   "sec": {
     "enabled": true,
@@ -16,15 +16,15 @@
     "indexDays": {
       "read": [],
       "absent": [
-        "2026-12-09"
+        "2026-12-10"
       ],
       "pending": [
-        "2026-12-10"
+        "2026-12-11"
       ]
     },
     "submissions": 0,
     "facts": 0,
-    "at": "2026-12-10T19:11:47-05:00"
+    "at": "2026-12-11T19:11:52-05:00"
   },
   "coverage": 1.0,
   "llm": {
@@ -42,13 +42,13 @@
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-10",
-    "file": "live/snapshots/2026/2026-12-10.json.gz",
-    "sha256": "87d7afb4d483900f41c4bf670c79adb6ed6197ad6594a0017a6380391f4b7a46",
-    "prevHash": "6cead185137e411eea2510873f475b4c2f5cf249001f986c0f512d0f231c301d",
-    "decidedAt": "2026-12-10T19:12:11-05:00",
-    "entrySession": "2026-12-11"
+    "session": "2026-12-11",
+    "file": "live/snapshots/2026/2026-12-11.json.gz",
+    "sha256": "b216f3521e5c9effafe6f53817775518da26a186adc1d42b4a428b2f99384c95",
+    "prevHash": "87d7afb4d483900f41c4bf670c79adb6ed6197ad6594a0017a6380391f4b7a46",
+    "decidedAt": "2026-12-11T19:12:15-05:00",
+    "entrySession": "2026-12-14"
   },
-  "trades": 12,
+  "trades": 0,
   "status": "published"
 }
