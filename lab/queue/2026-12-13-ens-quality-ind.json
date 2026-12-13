@@ -1,0 +1,16 @@
+{
+ "name": "ens_quality_ind",
+ "kind": "ensemble",
+ "horizon": 5,
+ "members": [
+  {
+   "name": "factor_quality_ind",
+   "kind": "factor",
+   "factor": "quality_ind",
+   "sign": 1,
+   "horizon": 5
+  }
+ ],
+ "notes": "Hypothesis: ranking stocks on the quality composite against their own statistical industry, not against the whole market, raises the composite's IC t-stat and keeps its low turnover. Evidence here: ens_quality (equal-weight z-scores of cbop_assets, gp_assets, -accruals, -issuance; nothing fitted) is the first model to pass every gate (2026-12-13 sweep: dev IC 0.0076, t 3.69 vs bar 3.54, net long-short +3.8%/yr, PSR 0.99, turnover 3%; holdout IC 0.0107, t 2.42 vs bar 2.39, net +4.3%/yr), but both margins are thin and its holdout IC was negative in 2025. Its raw composite is partly an industry bet: gross profit over assets is structurally high for software and retail and low for banks, utilities and REITs, and banks often lack a gross-profit tag at all, so part of the cross-sectional ranking is industry membership, whose returns are volatile and not what the quality literature prices. The live portfolio also caps holdings at 3 per statistical sector, so industry-concentrated raw quality ranks are partly unusable live. Literature: Novy-Marx (2013, JFE 108(1):1-28, section 6) states that 'controlling for industries dramatically improves the performance of strategies based on valuation and profitability', largely by removing industry volatility; Asness, Porter & Stevens (2000) find industry-relative characteristics predict returns better than raw ones; Asness, Frazzini & Pedersen (2019) show quality works within industries. Form: a one-member ensemble of the fixed-sign factor quality_ind, because the lab treats single factors as benchmarks that never reach the holdout or live, while fixed-sign composites such as ens_quality are ensembles; the composite is computed inside one feature because the industry adjustment has to happen before the panel's cross-sectional ranking, and its predictions equal the factor's up to a per-date z-score. Nothing is fitted. Construction is fixed in advance and identical to ens_quality except the final step: each member is a within-date percentile rank among research-universe members with its literature sign, missing counted as neutral, averaged over all four, then the stock's statistical-industry mean (>= 5 members, point-in-time industries) is subtracted. Success: development gate passed (IC t above the bar, positive net long-short, PSR >= 0.95) with IC t above ens_quality's 3.69 on the same data signature and turnover under 10%. Failure: IC t at or below ens_quality's, which would mean the industry component carries part of the quality premium here rather than noise. Whatever the result, the composite is not re-weighted, its members are not changed and the industry definition is not tuned on these numbers; a different variant needs its own entry.",
+ "proposedBy": "ai-research-2026-12-13"
+}
