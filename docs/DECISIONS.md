@@ -327,3 +327,33 @@ Run by ops request `rules` on the real store (`lab/rules/last_run.json`, four `r
 - **New family**, so no existing model's features change. As before, the data signature gains `cashprof`, so the next sweep
   re-scores the pre-registered specs on it (re-scores, not trials) and gives the provisional champion its usual holdout look.
 - **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.
+
+## 2026-12-13: exchange-holiday price rows became phantom sessions (bug; affected live forecasts and scores)
+Found by the weekly research session while checking the Hub's independent scores against the lab's own.
+- **Bug.** Yahoo prints index quotes on NYSE holidays; the price store holds one `^VIX` row on each of 2026-05-25,
+  2026-09-07 and 2026-11-26. Every date x ticker matrix is built on the union of dates, so each such row became an
+  empty "session" for all ~1,000 stocks. Lookbacks and forward windows that crossed it counted one session too few,
+  and a lookback that landed exactly on it was missing for every stock. Older history has no such rows.
+- **Effect on the frozen live record (not rewritten; append-only).**
+  - Forecasts: inputs that looked back exactly onto a phantom row were missing for every stock (treated as neutral) on
+    2026-11-04 (42-session lookbacks), 2026-11-19 (126-session: six-month momentum family), 2026-11-27 (previous-day
+    return), 2026-12-03 (one-week return; the benchmark `factor_ret_1w` forecast that day is a constant, i.e. carries no
+    information) and 2026-12-10 (10-session lookbacks). Rolling-window inputs crossing 2026-11-26 used one fewer real day.
+  - Lab scores (`live/scores.jsonl`): the 5-session scores of the forecasts from 2026-11-19, 11-20, 11-23 and 11-24 were
+    measured over 4 real sessions (exit one session early), so they differ from the Hub's scores of the same forecasts
+    (e.g. `gbm_all` 2026-11-20: lab +0.097, Hub −0.132). The Hub's scores are the correct ones for those four forecasts.
+    The 5-session score of 2026-11-18 and the 1-session score of 2026-11-24 ended on the holiday and could not be computed;
+    after this fix the next daily cycle appends them once, measured over the correct windows (scoring a frozen forecast
+    late is not a backfill; no forecast is added or changed). The wrong rows stay in the file and in the live confidence
+    sequences (at most one of the 4-5 weekly blocks per comparison so far, e.g. the 2026-11-24 block of `factor_ret_1w` vs
+    `ens_all`); every comparison is still "undecided" with intervals far wider than these differences, so no verdict
+    depends on them.
+  - The paper portfolio counts its own cycle runs, not price rows, so its rebalance schedule was not affected.
+- **Effect on the lab.** All three dates are in the sealed holdout era (2022+). Holdout labels and features crossing them
+  were slightly off (3 of ~1,230 holdout sessions); this week's holdout results (including `ens_quality`'s pass) are not
+  re-run because of this, and the next scheduled re-score uses the corrected data. No gate, era or rule changes.
+- **Fix.** `drop_non_sessions` removes rows on dates the NYSE calendar says were closed, but only if fewer than half the
+  usual number of tickers have a row that day (so a calendar error cannot delete a real session). It is applied when
+  matrices are built, when the store is written, and in the site's AI-reader check. Regression tests:
+  `tests/test_holiday_rows.py`. Without the fix, a 21-session lookback (one-month reversal, a core input of every model)
+  would have been missing for every stock on about 2026-12-28.
