@@ -357,3 +357,21 @@ Found by the weekly research session while checking the Hub's independent scores
   matrices are built, when the store is written, and in the site's AI-reader check. Regression tests:
   `tests/test_holiday_rows.py`. Without the fix, a 21-session lookback (one-month reversal, a core input of every model)
   would have been missing for every stock on about 2026-12-28.
+## 2026-12-13: industry-relative quality composite (proposal, PR from the weekly research session)
+- **What.** One feature in a new family, `qualityind` (`quality_ind`: the same fixed-sign composite as `ens_quality` —
+  `cbop_assets`, `gp_assets`, −`accruals`, −`issuance`, each a within-date percentile rank among research-universe members,
+  missing counted as neutral, averaged over all four — minus the stock's statistical-industry mean, at least 5 members).
+  One queued spec, `ens_quality_ind`: a one-member ensemble of that factor (the lab treats single factors as benchmarks
+  that never reach the holdout or live; fixed-sign composites run as ensembles, as `ens_quality` does). One new trial.
+- **Why.** `ens_quality` is the first model to pass every gate (2026-12-13 sweep), with thin margins (dev IC t 3.69 vs
+  bar 3.54; holdout t 2.42 vs 2.39; holdout IC negative in 2025). Its raw composite is partly an industry bet (gross
+  profitability is structurally high or low by industry, and banks often lack the tag), and the live portfolio caps holdings
+  at 3 per statistical sector. Novy-Marx (2013, JFE, section 6): controlling for industries "dramatically improves" value
+  and profitability strategies; Asness, Porter & Stevens (2000): industry-relative characteristics predict better.
+- **Chosen without looking at any backtest of it.** Success and failure criteria are in the spec; the composite is not
+  re-weighted or pruned on the result.
+- **Considered and deferred:** a blend of quality with residual momentum (`resid_mom_12_1` has never been scored as a
+  stand-alone factor here, so the case for it rests on outside evidence only).
+- **New family**, so no existing model's features change. The data signature gains `qualityind`, so the next sweep
+  re-scores the pre-registered specs on it (re-scores, not trials) and gives the champion its usual holdout look.
+- **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.

@@ -657,6 +657,36 @@ def cbop_assets(ctx):
     return _fund_matrix(ctx, "cbop_assets", frame=f.assign(cbop_assets=_cash_op_assets(f)))
 
 
+# ---------------------------------------------------------------- industry-relative quality (SEC XBRL; research 2026-12-13)
+# Own family ("qualityind") so that no existing model changes its features at the next refit.
+QUALITY_MEMBERS = (("cbop_assets", +1), ("gp_assets", +1), ("accruals", -1), ("issuance", -1))
+
+
+@feature("quality_ind", "qualityind", +1,
+         "Industry-relative quality: the fixed-sign composite of cash-based operating profitability, gross "
+         "profitability, accruals (-) and net share issuance (-) used by ens_quality (each a within-date "
+         "percentile rank among research-universe members, missing counted as neutral, averaged over all four), "
+         "minus the average composite of the stock's statistical industry (at least 5 members; stocks without an "
+         "industry keep the raw composite). Ranks stocks against their peers instead of rewarding whole industries "
+         "that are structurally high- or low-margin.",
+         "Novy-Marx (2013, JFE 108(1):1-28, section 6, 'Controlling for industries'); "
+         "Asness, Porter & Stevens (2000, AQR working paper); Asness, Frazzini & Pedersen (2019, RAST 24(1):34-112)")
+def quality_ind(ctx):
+    mask = ctx.member["research"].reindex(index=ctx.dates, columns=ctx.tickers).fillna(False).astype(bool)
+    total = pd.DataFrame(0.0, index=ctx.dates, columns=ctx.tickers)
+    seen = pd.DataFrame(False, index=ctx.dates, columns=ctx.tickers)
+    for name, sign in QUALITY_MEMBERS:
+        x = REGISTRY[name].fn(ctx).reindex(index=ctx.dates, columns=ctx.tickers)
+        x = x.replace([np.inf, -np.inf], np.nan).where(mask)
+        r = x.rank(axis=1, pct=True) - 0.5
+        total = total + sign * r.fillna(0.0)
+        seen = seen | r.notna()
+    comp = (total / len(QUALITY_MEMBERS)).where(seen & mask)
+    ind = ctx.industry.reindex(index=ctx.dates, columns=ctx.tickers)
+    peer = _group_mean(comp, ind, mask)
+    return (comp - peer).where(peer.notna(), comp)
+
+
 def compute(ctx: Context, names: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
     for n in names:
