@@ -18,6 +18,7 @@ import numpy as np
 import pandas as pd
 
 from .. import store
+from ..calendar import sessions
 from ..config import section
 from ..util import log
 
@@ -219,13 +220,40 @@ def update_prices(tickers: Iterable[str], provider=None, full: bool = False, ove
     base = existing[~existing["ticker"].isin(replace)] if not existing.empty else existing
     combined = pd.concat([base] + [p for p in pieces if len(p)], ignore_index=True) if pieces else base
     if combined is not None and len(combined):
-        combined = _compact(combined)
+        combined = _compact(drop_non_sessions(combined))
         store.write("prices", combined)
     report["failed"] = sorted(set(report["failed"]))
     report["rows"] = 0 if combined is None else int(len(combined))
     report["lastDate"] = None if combined is None or combined.empty else combined["date"].max().date().isoformat()
     L.info("price update: %s", {k: v for k, v in report.items() if k != "failed"} | {"failedCount": len(report["failed"])})
     return report
+
+
+def drop_non_sessions(prices: pd.DataFrame) -> pd.DataFrame:
+    """Remove rows dated on days the exchange was closed.
+
+    Yahoo prints index quotes such as ^VIX on NYSE holidays (2026-05-25, 2026-09-07, 2026-11-26).
+    Because every date x ticker matrix is built on the union of dates, one such row added an
+    empty "session" for every stock: lookbacks and forward windows that crossed it counted one
+    session too few, and a lookback landing exactly on it was missing for every stock. A date is
+    dropped only if the calendar says the market was closed AND fewer than half of the usual
+    number of tickers have a row on it, so a calendar error can never remove a real session.
+    """
+    if prices is None or prices.empty:
+        return prices
+    d = pd.to_datetime(prices["date"])
+    counts = d.value_counts()
+    cal = sessions(counts.index.min(), counts.index.max())
+    closed = counts.index[~counts.index.isin(cal)]
+    if len(closed) == 0:
+        return prices
+    typical = float(counts[counts.index.isin(cal)].median()) if counts.index.isin(cal).any() else 0.0
+    bad = [x for x in closed if counts[x] < 0.5 * typical]
+    if not bad:
+        return prices
+    L.info("dropping %d price rows on %d non-session dates (%s)", int(d.isin(bad).sum()), len(bad),
+           ", ".join(sorted(x.date().isoformat() for x in bad)[-5:]))
+    return prices[~d.isin(bad)]
 
 
 def wide(prices: pd.DataFrame, field: str) -> pd.DataFrame:
@@ -235,6 +263,7 @@ def wide(prices: pd.DataFrame, field: str) -> pd.DataFrame:
 
 def price_matrices(prices: pd.DataFrame) -> dict[str, pd.DataFrame]:
     """Total-return-consistent matrices used by features and labels."""
+    prices = drop_non_sessions(prices)
     close = wide(prices, "close")
     adj = wide(prices, "adj_close").reindex_like(close)
     factor = (adj / close).where(close > 0)
