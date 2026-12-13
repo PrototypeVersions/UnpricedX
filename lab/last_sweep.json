@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-05T17:35:51-05:00",
-  "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+  "startedAt": "2026-12-13T01:13:12-05:00",
+  "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
   "evaluated": [
     "ridge_all-82743a40",
     "gbm_all-d90c9d52",
@@ -31,42 +31,43 @@
     "factor_book_to_market-eeb0072e",
     "gbm_all_h21-60eeb02c",
     "ridge_all_h21-22dae728",
-    "ens_fast_slow-375cc931",
-    "gbm_all_season_residrev_tow_residmom-2d7cfcec",
-    "ens_fast_slow~h21-80af91de",
-    "gbm_all_season_residrev_tow_residmom~no_momentum-e502b2ec",
-    "gbm_all_season_residrev_tow_residmom~no_reversal-9939409c",
-    "gbm_all_season_residrev_tow_residmom~no_momentum~no_reversal-9d3e14c8",
-    "gbm_all_season_residrev_tow_residmom~no_reversal~no_risk-7379a4cc",
-    "gbm_all_season_residrev_tow_residmom~no_liquidity~no_reversal-28f058c0"
+    "ens_quality-fecc5902",
+    "factor_cbop_assets-b4935c45",
+    "ens_quality~h21-7c2d866b",
+    "gbm_all~no_momentum-4ef4f836",
+    "gbm_all~no_reversal-44280213",
+    "gbm_all~no_risk-8bd84cc0",
+    "gbm_all~no_liquidity-a0d53ba2",
+    "gbm_all~no_liquidity~no_momentum-fd94dcd6"
   ],
   "holdout": [
-    "ens_all-c3743f03"
+    "ens_all-c3743f03",
+    "ens_quality-fecc5902"
   ],
   "skipped": [],
   "nullControls": [
     {
-      "at": "2026-12-05T17:52:36-05:00",
+      "at": "2026-12-13T01:22:47-05:00",
       "spec": "ridge_all",
-      "seed": 1796511133,
-      "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
-      "icMean": -0.00022122077882642308,
-      "icT": -0.421739581173114,
-      "netAnnual": -0.06418109685182571,
+      "seed": 1797142950,
+      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": -0.0002907781589154898,
+      "icT": -0.5346917946277328,
+      "netAnnual": -0.034904785454273224,
       "passed": false
     },
     {
-      "at": "2026-12-05T17:52:59-05:00",
+      "at": "2026-12-13T01:23:04-05:00",
       "spec": "gbm_all",
-      "seed": 1796511133,
-      "dataSig": "events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
-      "icMean": -0.00047822454812428643,
-      "icT": -0.9204489692375167,
-      "netAnnual": -0.07544801384210587,
+      "seed": 1797142950,
+      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": -0.0007991083470041253,
+      "icT": -1.542910109346677,
+      "netAnnual": -0.08628106862306595,
       "passed": false
     }
   ],
-  "finishedAt": "2026-12-05T18:03:17-05:00",
-  "minutes": 30.9,
-  "champion": "ens_all-c3743f03"
+  "finishedAt": "2026-12-13T01:29:04-05:00",
+  "minutes": 18.5,
+  "champion": "ens_quality-fecc5902"
 }
