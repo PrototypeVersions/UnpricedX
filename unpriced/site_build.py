@@ -216,7 +216,8 @@ def filings_json() -> dict:
     cols = ["ticker", "form", "items", "filingDate", "readAt", "guidance", "guidance_evidence", "ruleGuidance", "summary"]
     out["recent"] = rec[[c for c in cols if c in rec]].head(150).to_dict(orient="records")
     try:  # event-level check from the first open AFTER the reading finished, 5 sessions, vs SPY
-        p = store.read("prices", columns=["date", "ticker", "open", "close", "adj_close"])
+        from .data.prices import drop_non_sessions
+        p = drop_non_sessions(store.read("prices", columns=["date", "ticker", "open", "close", "adj_close"]))
         read_at = pd.to_datetime(rec["readAt"], utc=True).dt.tz_convert("America/New_York")
         p = p[p["date"] >= read_at.min().tz_localize(None).normalize() - pd.Timedelta(days=5)]
         adj_open = (p.pivot(index="date", columns="ticker", values="open") * (p.pivot(index="date", columns="ticker", values="adj_close")
