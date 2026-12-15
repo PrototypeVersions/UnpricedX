@@ -6,81 +6,81 @@
       "dollars": 90.57685180803259,
       "anchor": 202.5399932861328,
       "entrySession": "2026-12-10",
-      "lastValue": 89.986545,
-      "lastPrice": 201.220001
+      "lastValue": 89.154744,
+      "lastPrice": 199.360001
     },
     "AMD": {
       "dollars": 90.57685180803259,
       "anchor": 429.6000061035156,
       "entrySession": "2026-12-10",
-      "lastValue": 88.611822,
-      "lastPrice": 420.279999
+      "lastValue": 86.128127,
+      "lastPrice": 408.5
     },
     "MPC": {
       "dollars": 90.57685180803259,
       "anchor": 361.9100036621094,
       "entrySession": "2026-12-10",
-      "lastValue": 87.022951,
-      "lastPrice": 347.709991
+      "lastValue": 86.144492,
+      "lastPrice": 344.200012
     },
     "ROST": {
       "dollars": 92.05039452064689,
       "anchor": 203.75,
       "entrySession": "2026-12-03",
-      "lastValue": 86.1824,
-      "lastPrice": 190.330002
+      "lastValue": 87.373279,
+      "lastPrice": 192.960007
     },
     "CAH": {
       "dollars": 90.57685180803259,
       "anchor": 265.6300048828125,
       "entrySession": "2026-12-10",
-      "lastValue": 91.142894,
-      "lastPrice": 267.290009
+      "lastValue": 90.368843,
+      "lastPrice": 265.019989
     },
     "ORCL": {
       "dollars": 90.57685180803259,
       "anchor": 99.06999969482422,
       "entrySession": "2026-12-10",
-      "lastValue": 88.84888,
-      "lastPrice": 97.18
+      "lastValue": 90.147143,
+      "lastPrice": 98.599998
     },
     "GEV": {
       "dollars": 90.57685180803259,
       "anchor": 721.8900146484375,
       "entrySession": "2026-12-10",
-      "lastValue": 85.939411,
-      "lastPrice": 684.929993
+      "lastValue": 88.279463,
+      "lastPrice": 703.580017
     },
     "EBAY": {
       "dollars": 95.88425559185004,
       "anchor": 118.30500030517578,
       "entrySession": "2026-11-18",
-      "lastValue": 85.854725,
-      "lastPrice": 105.620003
+      "lastValue": 84.163966,
+      "lastPrice": 103.540001
     },
     "ADBE": {
       "dollars": 92.05039452064689,
       "anchor": 215.66000366210938,
       "entrySession": "2026-12-03",
-      "lastValue": 88.733915,
-      "lastPrice": 207.889999
+      "lastValue": 87.470492,
+      "lastPrice": 204.929993
     },
     "WST": {
       "dollars": 92.05039452064689,
       "anchor": 360.94000244140625,
       "entrySession": "2026-12-03",
-      "lastValue": 93.473456,
-      "lastPrice": 366.519989
+      "lastValue": 93.198028,
+      "lastPrice": 365.440002
     }
   },
   "pending": null,
-  "equity": 896.761917,
+  "equity": 893.393496,
   "benchmark": {
     "symbol": "SPY",
     "dollars": 1000.0,
     "anchor": 762.989990234375,
     "startSession": "2026-11-04",
-    "value": 924.376449
+    "value": 914.074892
   },
   "curve": [
     {
@@ -222,11 +222,16 @@
       "session": "2026-12-11",
       "equity": 896.761917,
       "spy": 924.376449
+    },
+    {
+      "session": "2026-12-14",
+      "equity": 893.393496,
+      "spy": 914.074892
     }
   ],
   "rebalances": 6,
   "lastRebalanceSession": "2026-12-10",
-  "sessionsSinceRebalance": 1,
-  "markedAt": "2026-12-11T19:12:16-05:00",
+  "sessionsSinceRebalance": 2,
+  "markedAt": "2026-12-14T19:12:00-05:00",
   "startSession": "2026-11-04"
 }
