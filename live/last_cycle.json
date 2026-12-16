@@ -1,53 +1,54 @@
 {
-  "session": "2026-12-14",
-  "startedAt": "2026-12-14T19:09:24-05:00",
+  "session": "2026-12-15",
+  "startedAt": "2026-12-15T19:09:21-05:00",
   "prices": {
-    "requested": 1067,
-    "new": 1,
-    "refetched": 0,
-    "appended": 1063,
+    "requested": 1065,
+    "new": 0,
+    "refetched": 7,
+    "appended": 1055,
     "failed": [],
-    "rows": 16948531,
-    "lastDate": "2026-12-14"
+    "rows": 16949593,
+    "lastDate": "2026-12-15"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
-      "read": [],
-      "absent": [
-        "2026-12-11"
-      ],
-      "pending": [
+      "read": [
         "2026-12-14"
+      ],
+      "absent": [],
+      "pending": [
+        "2026-12-15"
       ]
     },
-    "submissions": 0,
-    "facts": 0,
-    "at": "2026-12-14T19:11:22-05:00"
+    "submissions": 40,
+    "facts": 1,
+    "fundamentalRows": 104247,
+    "at": "2026-12-15T19:17:14-05:00"
   },
   "coverage": 1.0,
   "llm": {
     "enabled": true,
-    "eligible": 10,
-    "read": 10,
+    "eligible": 1,
+    "read": 1,
     "deferredForTime": 0,
-    "inputTokens": 148166,
-    "outputTokens": 3397,
+    "inputTokens": 19910,
+    "outputTokens": 373,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 32,
+  "newScores": 24,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-14",
-    "file": "live/snapshots/2026/2026-12-14.json.gz",
-    "sha256": "bd7b0bb102786c1216920201381406f41292006c04d75c03cd73bceb69d1f2f1",
-    "prevHash": "b216f3521e5c9effafe6f53817775518da26a186adc1d42b4a428b2f99384c95",
-    "decidedAt": "2026-12-14T19:11:59-05:00",
-    "entrySession": "2026-12-15"
+    "session": "2026-12-15",
+    "file": "live/snapshots/2026/2026-12-15.json.gz",
+    "sha256": "a4dcda746bbd6acf5448d99eee3eb3318f69ec133ecb3de18f8b2dff54da794b",
+    "prevHash": "bd7b0bb102786c1216920201381406f41292006c04d75c03cd73bceb69d1f2f1",
+    "decidedAt": "2026-12-15T19:17:36-05:00",
+    "entrySession": "2026-12-16"
   },
   "trades": 0,
   "status": "published"
