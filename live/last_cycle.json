@@ -1,54 +1,54 @@
 {
-  "session": "2026-12-15",
-  "startedAt": "2026-12-15T19:09:21-05:00",
+  "session": "2026-12-16",
+  "startedAt": "2026-12-16T19:09:22-05:00",
   "prices": {
     "requested": 1065,
     "new": 0,
-    "refetched": 7,
-    "appended": 1055,
+    "refetched": 32,
+    "appended": 1029,
     "failed": [],
-    "rows": 16949593,
-    "lastDate": "2026-12-15"
+    "rows": 16950654,
+    "lastDate": "2026-12-16"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-14"
+        "2026-12-15"
       ],
       "absent": [],
       "pending": [
-        "2026-12-15"
+        "2026-12-16"
       ]
     },
-    "submissions": 40,
+    "submissions": 53,
     "facts": 1,
-    "fundamentalRows": 104247,
-    "at": "2026-12-15T19:17:14-05:00"
+    "fundamentalRows": 104248,
+    "at": "2026-12-16T19:20:35-05:00"
   },
   "coverage": 1.0,
   "llm": {
     "enabled": true,
-    "eligible": 1,
-    "read": 1,
+    "eligible": 2,
+    "read": 2,
     "deferredForTime": 0,
-    "inputTokens": 19910,
-    "outputTokens": 373,
+    "inputTokens": 27389,
+    "outputTokens": 697,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 24,
+  "newScores": 25,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-15",
-    "file": "live/snapshots/2026/2026-12-15.json.gz",
-    "sha256": "a4dcda746bbd6acf5448d99eee3eb3318f69ec133ecb3de18f8b2dff54da794b",
-    "prevHash": "bd7b0bb102786c1216920201381406f41292006c04d75c03cd73bceb69d1f2f1",
-    "decidedAt": "2026-12-15T19:17:36-05:00",
-    "entrySession": "2026-12-16"
+    "session": "2026-12-16",
+    "file": "live/snapshots/2026/2026-12-16.json.gz",
+    "sha256": "ba32fa345bdf829c687815dfa40d54b8b954bf237f7e2f06f79c4cbe03e18aa9",
+    "prevHash": "a4dcda746bbd6acf5448d99eee3eb3318f69ec133ecb3de18f8b2dff54da794b",
+    "decidedAt": "2026-12-16T19:21:01-05:00",
+    "entrySession": "2026-12-17"
   },
   "trades": 0,
   "status": "published"
