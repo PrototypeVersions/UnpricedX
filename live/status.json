@@ -1,13 +1,13 @@
 {
-  "lastSession": "2026-12-16",
-  "lastRunAt": "2026-12-16T19:21:02-05:00",
-  "lastSnapshot": "live/snapshots/2026/2026-12-16.json.gz",
-  "entrySession": "2026-12-17",
+  "lastSession": "2026-12-17",
+  "lastRunAt": "2026-12-17T19:17:16-05:00",
+  "lastSnapshot": "live/snapshots/2026/2026-12-17.json.gz",
+  "entrySession": "2026-12-18",
   "champion": "ens_quality-fecc5902",
   "championStatus": "gated",
   "coverage": 1.0,
   "secEnabled": true,
   "llmEnabled": true,
-  "dataLastDate": "2026-12-16",
+  "dataLastDate": "2026-12-17",
   "lastError": null
 }

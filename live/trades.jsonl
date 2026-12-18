@@ -71,3 +71,15 @@
 {"session": "2026-12-10", "ticker": "GEV", "side": "BUY", "dollars": 90.5769, "price": 721.890015, "costDollars": 0.0543, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
 {"session": "2026-12-10", "ticker": "CASY", "side": "SELL", "dollars": 91.6013, "price": 740.820007, "costDollars": 0.1557, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
 {"session": "2026-12-10", "ticker": "GWW", "side": "SELL", "dollars": 93.0854, "price": 1448.030029, "costDollars": 0.1582, "model": "ens_all-c3743f03", "decidedFrom": "2026-12-09"}
+{"session": "2026-12-17", "ticker": "VRSK", "side": "BUY", "dollars": 93.5542, "price": 203.940002, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "DLTR", "side": "BUY", "dollars": 93.5542, "price": 146.020004, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "LULU", "side": "BUY", "dollars": 93.5542, "price": 90.5, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "GEV", "side": "SELL", "dollars": 99.3737, "price": 792.0, "costDollars": 0.1689, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "VRSN", "side": "BUY", "dollars": 93.5542, "price": 326.480011, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "ORCL", "side": "SELL", "dollars": 106.8326, "price": 116.849998, "costDollars": 0.1816, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "EXPD", "side": "SELL", "dollars": 88.2201, "price": 197.270004, "costDollars": 0.15, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "TPR", "side": "BUY", "dollars": 93.5542, "price": 119.080002, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "AMD", "side": "SELL", "dollars": 99.7463, "price": 473.089996, "costDollars": 0.1696, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "HUBS", "side": "BUY", "dollars": 93.5542, "price": 162.479996, "costDollars": 0.0936, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "WST", "side": "SELL", "dollars": 97.5973, "price": 382.690002, "costDollars": 0.1659, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
+{"session": "2026-12-17", "ticker": "CAH", "side": "SELL", "dollars": 89.2777, "price": 261.820007, "costDollars": 0.1518, "model": "ens_quality-fecc5902", "decidedFrom": "2026-12-16"}
