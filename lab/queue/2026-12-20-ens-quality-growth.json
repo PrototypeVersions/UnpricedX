@@ -1,0 +1,44 @@
+{
+ "name": "ens_quality_growth",
+ "kind": "ensemble",
+ "horizon": 5,
+ "members": [
+  {
+   "name": "factor_cbop_assets",
+   "kind": "factor",
+   "factor": "cbop_assets",
+   "sign": 1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_gp_assets",
+   "kind": "factor",
+   "factor": "gp_assets",
+   "sign": 1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_accruals",
+   "kind": "factor",
+   "factor": "accruals",
+   "sign": -1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_issuance",
+   "kind": "factor",
+   "factor": "issuance",
+   "sign": -1,
+   "horizon": 5
+  },
+  {
+   "name": "factor_op_growth",
+   "kind": "factor",
+   "factor": "op_growth",
+   "sign": 1,
+   "horizon": 5
+  }
+ ],
+ "notes": "Hypothesis: adding profitability growth (op_growth: year-over-year change in TTM operating income over year-ago assets) to the champion's fixed-sign quality composite raises its IC t-stat while keeping turnover low, because the four current members all measure profit LEVELS (and financing), while the change in profits is a separate, documented return predictor that is only weakly related to the level. Evidence here: ens_quality (equal-weight z-scores of cbop_assets, gp_assets, -accruals, -issuance; nothing fitted) is the champion and the only model to pass every gate, but with thin margins (2026-12-13 sweep: dev IC 0.0076, t 3.69 vs bar 3.54, net long-short +3.8%/yr, PSR 0.99, turnover 3%; holdout IC t 2.42 vs 2.39, negative holdout IC in 2025). Its industry-relative variant ens_quality_ind (2026-12-19) raised IC t to 4.07 but cut net long-short to +2.0% and PSR to 0.91, failing the gate, so the industry lever is spent; every fast learned model ranks stocks (IC t 5-6) but loses its edge to ~77% turnover. The remaining lever is breadth: a slow, documented signal that is not another measure of the same level. Literature: Akbas, Jiang & Koch (2017, The Accounting Review 92(5):1-32): the 8-quarter trend in gross profit predicts returns (high-minus-low decile about 0.83%/month, 1977-2012) after controlling for the profit level and lasts about two years, so it trades slowly; Hou, Mo, Xue & Zhang (2021, Review of Finance 25(1):1-41) use dRoe (ROE minus its four-quarter-lagged value) as a positive predictor of expected investment growth, the basis of their expected-growth factor (0.82%/month, t 9.81); Asness, Frazzini & Pedersen (2019, RAST 24(1):34-112) include profit growth as one of the three pillars of quality alongside profitability and safety; Lim, Sotes-Paladino, Wang & Yao (2023 working paper) find year-over-year profit growth predicts returns, more strongly for smaller firms (a stated risk: this universe is the 1,000 most liquid stocks). Proxy, stated plainly: TTM operating income from XBRL (OperatingIncomeLoss), so no 8-quarter regression on quarterly gross profit (gross profit is tagged by only ~55% of filers and quarterly values are not stored), and assets rather than book equity in the denominator so that firms with small or negative equity are not extreme. Construction fixed in advance, identical to ens_quality plus one member with its literature sign: each member z-scored by date, missing counted as neutral, equal weights. Success: development gate passed (IC t above the bar, PSR >= 0.95, positive net long-short) with IC t above ens_quality's on the same data signature and turnover under 10%. Failure: IC t at or below ens_quality's, or PSR below 0.95 (profit growth adds noise or turnover rather than information here). Whatever the result, the composite is not re-weighted, members are not dropped and the growth measure is not swapped for another profit definition on these numbers; a different variant needs its own entry.",
+ "proposedBy": "ai-research-2026-12-20"
+}
