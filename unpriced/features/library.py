@@ -687,6 +687,47 @@ def quality_ind(ctx):
     return (comp - peer).where(peer.notna(), comp)
 
 
+# ---------------------------------------------------------------- profitability growth (SEC XBRL; research 2026-12-20)
+# Own family ("profgrowth") so that no existing model changes its features at the next refit.
+def _op_growth_assets(f: pd.DataFrame) -> pd.Series:
+    """Row level: (TTM operating income - TTM operating income four fiscal quarters earlier) / total assets four
+    quarters earlier. Both quarters' values are the first-reported ones; the earlier quarter was public before the
+    current one, so the row is knowable from the current row's own `available` date. A year-ago row counts only if
+    its fiscal quarter ended 330-400 days earlier (same rule as the other year-over-year fundamentals)."""
+    need = ["ticker", "end", "operating_income_ttm", "assets"]
+    if f is None or f.empty or any(c not in f for c in need):
+        return pd.Series(np.nan, index=getattr(f, "index", None), dtype="float64")
+    g = f[need].copy()
+    g["end"] = pd.to_datetime(g["end"])
+    if "available" in f:
+        g["_avail"] = pd.to_datetime(f["available"])
+        g = g.sort_values(["ticker", "end", "_avail"])
+    else:
+        g = g.sort_values(["ticker", "end"])
+    g = g[~g.duplicated(["ticker", "end"], keep="first")]          # first-reported row per fiscal quarter
+    by = g.groupby("ticker", sort=False)
+    prev_end = by["end"].shift(4)
+    ok = (g["end"] - prev_end).dt.days.between(330, 400)
+    oi_ly = by["operating_income_ttm"].shift(4).where(ok)
+    a_ly = by["assets"].shift(4).where(ok)
+    val = (g["operating_income_ttm"] - oi_ly) / a_ly.where(a_ly > 0)
+    return val.reindex(f.index)
+
+
+@feature("op_growth", "profgrowth", +1,
+         "Profitability growth: year-over-year change in trailing-twelve-month operating income, scaled by total "
+         "assets a year earlier (first-reported XBRL values, effective the session after the filing). Firms whose "
+         "profits are rising earn higher future returns than their current profit level alone implies.",
+         "Akbas, Jiang & Koch (2017, The Accounting Review 92(5):1-32, 'The trend in firm profitability and the "
+         "cross-section of stock returns'); Hou, Mo, Xue & Zhang (2021, Review of Finance 25(1):1-41, dRoe); "
+         "Asness, Frazzini & Pedersen (2019, RAST 24(1):34-112, quality 'growth' component)")
+def op_growth(ctx):
+    f = ctx.fundamentals
+    if f is None or f.empty:
+        return pd.DataFrame(np.nan, index=ctx.dates, columns=ctx.tickers)
+    return _fund_matrix(ctx, "op_growth", frame=f.assign(op_growth=_op_growth_assets(f)))
+
+
 def compute(ctx: Context, names: list[str]) -> dict[str, pd.DataFrame]:
     out = {}
     for n in names:

@@ -375,3 +375,33 @@ Found by the weekly research session while checking the Hub's independent scores
 - **New family**, so no existing model's features change. The data signature gains `qualityind`, so the next sweep
   re-scores the pre-registered specs on it (re-scores, not trials) and gives the champion its usual holdout look.
 - **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.
+
+## 2026-12-19 (result): `ens_quality_ind` failed the development gate
+Recorded by the weekly research session of 2026-12-20 from `lab/ledger.jsonl` (2026-12-19 sweep, 130 trials, IC bar 3.55).
+`ens_quality_ind`: dev IC 0.0056, t 4.07 (above the bar and above `ens_quality`'s 3.69 of 2026-12-13, so its stated IC
+criterion was met), but net long-short +2.0% a year with PSR 0.91 < 0.95, so it failed the gate and was not looked at on the
+holdout. Reading: removing the industry component made the ranking steadier but took away part of the after-cost return, so
+here some of the quality premium is industry-level. As promised, it is not re-tuned.
+
+## 2026-12-20: profitability growth and a quality+growth composite (proposal, PR from the weekly research session)
+- **What.** One feature in a new family, `profgrowth` (`op_growth`: trailing-twelve-month operating income minus its value
+  four fiscal quarters earlier, over total assets four quarters earlier; first-reported XBRL values, effective the session
+  after the filing). One queued spec, `ens_quality_growth`: the champion's composite (`cbop_assets`, `gp_assets`, −`accruals`,
+  −`issuance`) plus `op_growth` with its literature sign, equal-weight z-scores, nothing fitted. One new trial.
+- **Why.** The champion passes every gate with thin margins, and the industry-relative variant has just failed on after-cost
+  returns. All four members measure the profit *level* (or financing); the change in profits is a separate, slow,
+  documented predictor (Akbas, Jiang & Koch 2017, TAR; Hou, Mo, Xue & Zhang 2021, RoF, dRoe; Asness, Frazzini & Pedersen 2019,
+  quality "growth" pillar). Stated risk: Lim, Sotes-Paladino, Wang & Yao (2023) find the effect weaker for large firms.
+- **Proxy, stated plainly.** No 8-quarter regression on quarterly gross profit (gross profit covers ~55% of filers, quarterly
+  values are not stored): year-over-year change in TTM operating income, scaled by assets (not book equity) so firms with small
+  or negative equity are not extreme.
+- **Chosen without looking at any backtest of it.** Success/failure criteria are in the spec; members are not re-weighted,
+  dropped or swapped on the result.
+- **Considered and not proposed:** a second idea this week. Leverage/distress ("safety") signals are flattered or distorted by
+  the survivors-only price history, and residual momentum still has no stand-alone record here; one trial is better than two.
+- **Bug fix (site only).** `site_build._cum` and `_cumprod` treated a NaN daily value as a number, so one missing IC (the constant
+  `factor_ret_1w` forecast of 2026-12-03) turned every later point of that model's cumulative-IC series on the site into null.
+  Missing values now add nothing. No record file changes; `site/data/*.json` is rebuilt by the next cycle.
+- **New family**, so no existing model's features change. The data signature gains `profgrowth`, so the next sweep re-scores
+  the pre-registered specs on it (re-scores, not trials) and gives the champion its usual holdout look.
+- **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.

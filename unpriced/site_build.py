@@ -26,17 +26,27 @@ def _downsample(dates: list, values: list, max_points: int = 400) -> dict:
 
 
 def _cum(values: list) -> list:
+    """Running sum; a missing value (None or NaN, e.g. a constant forecast with no rank IC) adds nothing
+    instead of turning every later point into NaN."""
     out, s = [], 0.0
     for v in values:
-        s += v if v is not None else 0.0
+        s += _finite(v)
         out.append(round(s, 5))
     return out
+
+
+def _finite(v) -> float:
+    try:
+        v = float(v)
+    except (TypeError, ValueError):
+        return 0.0
+    return v if np.isfinite(v) else 0.0
 
 
 def _cumprod(values: list) -> list:
     out, s = [], 1.0
     for v in values:
-        s *= 1 + (v or 0.0)
+        s *= 1 + _finite(v)
         out.append(round(s, 5))
     return out
 
