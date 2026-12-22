@@ -1,40 +1,40 @@
 {
-  "session": "2026-12-18",
-  "startedAt": "2026-12-18T19:09:08-05:00",
+  "session": "2026-12-21",
+  "startedAt": "2026-12-21T19:09:24-05:00",
   "prices": {
-    "requested": 1062,
+    "requested": 1068,
     "new": 0,
-    "refetched": 8,
-    "appended": 1050,
+    "refetched": 0,
+    "appended": 1064,
     "failed": [],
-    "rows": 16952773,
-    "lastDate": "2026-12-18"
+    "rows": 16996762,
+    "lastDate": "2026-12-21"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-17"
+        "2026-12-18"
       ],
       "absent": [],
       "pending": [
-        "2026-12-18"
+        "2026-12-21"
       ]
     },
-    "submissions": 52,
-    "facts": 8,
-    "fundamentalRows": 104209,
-    "at": "2026-12-18T19:15:23-05:00"
+    "submissions": 43,
+    "facts": 4,
+    "fundamentalRows": 104352,
+    "at": "2026-12-21T19:20:46-05:00"
   },
   "coverage": 0.999,
   "llm": {
     "enabled": true,
-    "eligible": 8,
-    "read": 8,
+    "eligible": 3,
+    "read": 3,
     "deferredForTime": 0,
-    "inputTokens": 123938,
-    "outputTokens": 2750,
+    "inputTokens": 45372,
+    "outputTokens": 1088,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
@@ -43,12 +43,12 @@
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-18",
-    "file": "live/snapshots/2026/2026-12-18.json.gz",
-    "sha256": "fff62e5f09d8c2e0adea13fe2cf689048987c840de0168061d70f81528a24a48",
-    "prevHash": "fc70e85a10ade0049199d9b4eb221d609f9a9da7c19715072834f06c82133541",
-    "decidedAt": "2026-12-18T19:15:55-05:00",
-    "entrySession": "2026-12-21"
+    "session": "2026-12-21",
+    "file": "live/snapshots/2026/2026-12-21.json.gz",
+    "sha256": "091b4d9200ffc24063413ff3e4ec8aea8f695207f003453046b79cceebf2487e",
+    "prevHash": "fff62e5f09d8c2e0adea13fe2cf689048987c840de0168061d70f81528a24a48",
+    "decidedAt": "2026-12-21T19:21:15-05:00",
+    "entrySession": "2026-12-22"
   },
   "trades": 0,
   "status": "published"
