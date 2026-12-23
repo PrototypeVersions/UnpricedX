@@ -2,59 +2,91 @@
   "comparisons": {
     "ens_all-c3743f03": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.259033,
+      "lower": -0.3622693066081543,
+      "upper": 0.8803353066081543,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.259033
+        ],
+        "lower": [
+          -0.3622693066081543
+        ],
+        "upper": [
+          0.8803353066081543
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "factor_ret_1w-5b09bb5d": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.268907,
+      "lower": -0.3523953066081543,
+      "upper": 0.8902093066081543,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.268907
+        ],
+        "lower": [
+          -0.3523953066081543
+        ],
+        "upper": [
+          0.8902093066081543
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "gbm_all-d90c9d52": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.24426599999999998,
+      "lower": -0.37703630660815435,
+      "upper": 0.8655683066081543,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.24426599999999998
+        ],
+        "lower": [
+          -0.37703630660815435
+        ],
+        "upper": [
+          0.8655683066081543
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "gbm_all_h21-60eeb02c": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.129376,
+      "lower": -0.49192630660815434,
+      "upper": 0.7506783066081544,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.129376
+        ],
+        "lower": [
+          -0.49192630660815434
+        ],
+        "upper": [
+          0.7506783066081544
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "gbm_all_h21-h5-d90c9d52": {
       "vs": "ens_quality-fecc5902",
@@ -72,31 +104,47 @@
     },
     "gbm_all_h21-no_momentum-cb6b5463": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.085814,
+      "lower": -0.5354883066081544,
+      "upper": 0.7071163066081543,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.085814
+        ],
+        "lower": [
+          -0.5354883066081544
+        ],
+        "upper": [
+          0.7071163066081543
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "gbm_price-271869db": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.234316,
+      "lower": -0.38698630660815436,
+      "upper": 0.8556183066081543,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.234316
+        ],
+        "lower": [
+          -0.38698630660815436
+        ],
+        "upper": [
+          0.8556183066081543
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "llm_guidance-on-ens_all-c3743f03": {
       "vs": "ens_quality-fecc5902",
@@ -114,17 +162,25 @@
     },
     "llm_guidance-on-ens_quality-fecc5902": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.0012330000000000119,
+      "lower": -0.6200693066081543,
+      "upper": 0.6225353066081544,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.0012330000000000119
+        ],
+        "lower": [
+          -0.6200693066081543
+        ],
+        "upper": [
+          0.6225353066081544
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     },
     "rule_guidance-on-ens_all-c3743f03": {
       "vs": "ens_quality-fecc5902",
@@ -142,17 +198,25 @@
     },
     "rule_guidance-on-ens_quality-fecc5902": {
       "vs": "ens_quality-fecc5902",
-      "n": 0,
+      "n": 1,
       "verdict": "undecided",
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "mean": 0.0006190000000000084,
+      "lower": -0.6206833066081543,
+      "upper": 0.6219213066081544,
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          0.0006190000000000084
+        ],
+        "lower": [
+          -0.6206833066081543
+        ],
+        "upper": [
+          0.6219213066081544
+        ]
       },
-      "sessions": []
+      "sessions": [
+        "2026-12-14"
+      ]
     }
   },
   "skill": {
@@ -198,16 +262,24 @@
       }
     },
     "ens_quality-fecc5902": {
-      "n": 0,
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "n": 1,
+      "mean": -0.147895,
+      "lower": -0.7691973066081543,
+      "upper": 0.47340730660815433,
       "verdict": "undecided",
-      "sessions": [],
+      "sessions": [
+        "2026-12-14"
+      ],
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          -0.147895
+        ],
+        "lower": [
+          -0.7691973066081543
+        ],
+        "upper": [
+          0.47340730660815433
+        ]
       }
     },
     "factor_ret_1w-5b09bb5d": {
@@ -470,16 +542,24 @@
       }
     },
     "llm_guidance-on-ens_quality-fecc5902": {
-      "n": 0,
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "n": 1,
+      "mean": -0.146662,
+      "lower": -0.7679643066081543,
+      "upper": 0.47464030660815437,
       "verdict": "undecided",
-      "sessions": [],
+      "sessions": [
+        "2026-12-14"
+      ],
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          -0.146662
+        ],
+        "lower": [
+          -0.7679643066081543
+        ],
+        "upper": [
+          0.47464030660815437
+        ]
       }
     },
     "rule_guidance-on-ens_all-c3743f03": {
@@ -524,16 +604,24 @@
       }
     },
     "rule_guidance-on-ens_quality-fecc5902": {
-      "n": 0,
-      "mean": null,
-      "lower": null,
-      "upper": null,
+      "n": 1,
+      "mean": -0.147276,
+      "lower": -0.7685783066081543,
+      "upper": 0.47402630660815437,
       "verdict": "undecided",
-      "sessions": [],
+      "sessions": [
+        "2026-12-14"
+      ],
       "path": {
-        "mean": [],
-        "lower": [],
-        "upper": []
+        "mean": [
+          -0.147276
+        ],
+        "lower": [
+          -0.7685783066081543
+        ],
+        "upper": [
+          0.47402630660815437
+        ]
       }
     }
   },

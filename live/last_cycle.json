@@ -1,54 +1,54 @@
 {
-  "session": "2026-12-21",
-  "startedAt": "2026-12-21T19:09:24-05:00",
+  "session": "2026-12-22",
+  "startedAt": "2026-12-22T19:09:24-05:00",
   "prices": {
-    "requested": 1068,
+    "requested": 1067,
     "new": 0,
-    "refetched": 0,
-    "appended": 1064,
+    "refetched": 3,
+    "appended": 1061,
     "failed": [],
-    "rows": 16996762,
-    "lastDate": "2026-12-21"
+    "rows": 16997826,
+    "lastDate": "2026-12-22"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-18"
+        "2026-12-21"
       ],
       "absent": [],
       "pending": [
-        "2026-12-21"
+        "2026-12-22"
       ]
     },
-    "submissions": 43,
-    "facts": 4,
-    "fundamentalRows": 104352,
-    "at": "2026-12-21T19:20:46-05:00"
+    "submissions": 30,
+    "facts": 1,
+    "fundamentalRows": 104353,
+    "at": "2026-12-22T19:17:12-05:00"
   },
   "coverage": 0.999,
   "llm": {
     "enabled": true,
-    "eligible": 3,
-    "read": 3,
+    "eligible": 0,
+    "read": 0,
     "deferredForTime": 0,
-    "inputTokens": 45372,
-    "outputTokens": 1088,
+    "inputTokens": 0,
+    "outputTokens": 0,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
-  "newScores": 25,
+  "newScores": 26,
   "promotion": {
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-21",
-    "file": "live/snapshots/2026/2026-12-21.json.gz",
-    "sha256": "091b4d9200ffc24063413ff3e4ec8aea8f695207f003453046b79cceebf2487e",
-    "prevHash": "fff62e5f09d8c2e0adea13fe2cf689048987c840de0168061d70f81528a24a48",
-    "decidedAt": "2026-12-21T19:21:15-05:00",
-    "entrySession": "2026-12-22"
+    "session": "2026-12-22",
+    "file": "live/snapshots/2026/2026-12-22.json.gz",
+    "sha256": "f375e1f3656e0458240dbc8afba46052ba0ca362a72d27e2d04ff0d75f5ee06b",
+    "prevHash": "091b4d9200ffc24063413ff3e4ec8aea8f695207f003453046b79cceebf2487e",
+    "decidedAt": "2026-12-22T19:17:30-05:00",
+    "entrySession": "2026-12-23"
   },
   "trades": 0,
   "status": "published"
