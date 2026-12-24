@@ -6,81 +6,123 @@
       "dollars": 93.55417646846331,
       "anchor": 203.94000244140625,
       "entrySession": "2026-12-17",
-      "lastValue": 96.629988,
-      "lastPrice": 210.645004
+      "lastValue": 97.47176,
+      "lastPrice": 212.479996
     },
     "DLTR": {
       "dollars": 93.55417646846331,
       "anchor": 146.02000427246094,
       "entrySession": "2026-12-17",
-      "lastValue": 94.194871,
-      "lastPrice": 147.020004
+      "lastValue": 94.861188,
+      "lastPrice": 148.059998
     },
     "LULU": {
       "dollars": 93.55417646846331,
       "anchor": 90.5,
       "entrySession": "2026-12-17",
-      "lastValue": 94.80501,
-      "lastPrice": 91.709999
+      "lastValue": 98.691904,
+      "lastPrice": 95.470001
     },
     "EBAY": {
       "dollars": 95.88425559185004,
       "anchor": 118.30500030517578,
       "entrySession": "2026-11-18",
-      "lastValue": 82.20496,
-      "lastPrice": 101.129997
+      "lastValue": 79.904559,
+      "lastPrice": 98.300003
     },
     "MPC": {
       "dollars": 90.57685180803259,
       "anchor": 361.9100036621094,
       "entrySession": "2026-12-10",
-      "lastValue": 91.910812,
-      "lastPrice": 367.23999
+      "lastValue": 91.282628,
+      "lastPrice": 364.730011
     },
     "VRSN": {
       "dollars": 93.55417646846331,
       "anchor": 326.4800109863281,
       "entrySession": "2026-12-17",
-      "lastValue": 96.832356,
-      "lastPrice": 337.920013
+      "lastValue": 96.8696,
+      "lastPrice": 338.049988
     },
     "ADBE": {
       "dollars": 92.05039452064689,
       "anchor": 215.66000366210938,
       "entrySession": "2026-12-03",
-      "lastValue": 87.880253,
-      "lastPrice": 205.889999
+      "lastValue": 87.525982,
+      "lastPrice": 205.059998
     },
     "TPR": {
       "dollars": 93.55417646846331,
       "anchor": 119.08000183105469,
       "entrySession": "2026-12-17",
-      "lastValue": 96.209642,
-      "lastPrice": 122.459999
+      "lastValue": 96.445337,
+      "lastPrice": 122.760002
     },
     "ROST": {
       "dollars": 92.05039452064689,
       "anchor": 203.75,
       "entrySession": "2026-12-03",
-      "lastValue": 88.106821,
-      "lastPrice": 194.580002
+      "lastValue": 88.822254,
+      "lastPrice": 196.160004
     },
     "HUBS": {
       "dollars": 93.55417646846331,
       "anchor": 162.47999572753906,
       "entrySession": "2026-12-17",
-      "lastValue": 91.360422,
-      "lastPrice": 158.669998
+      "lastValue": 90.347037,
+      "lastPrice": 156.910004
     }
   },
-  "pending": null,
-  "equity": 949.273503,
+  "pending": {
+    "model": "ens_quality-fecc5902",
+    "decidedFrom": "2026-12-23",
+    "decidedAt": "2026-12-23T19:15:58-05:00",
+    "executeSession": "2026-12-24",
+    "targets": [
+      "ADBE",
+      "HUBS",
+      "VRSN",
+      "LULU",
+      "VRSK",
+      "TPR",
+      "DLTR",
+      "MPC",
+      "ROST",
+      "EBAY"
+    ],
+    "maxPerSector": 3,
+    "sectors": {
+      "ADBE": 15,
+      "HUBS": 10,
+      "VRSN": 17,
+      "LULU": 0,
+      "VRSK": 15,
+      "TPR": 7,
+      "DLTR": 19,
+      "MPC": 11,
+      "ROST": 19,
+      "EBAY": 9
+    },
+    "costBps": {
+      "ADBE": 6.0,
+      "HUBS": 10.0,
+      "VRSN": 10.0,
+      "LULU": 10.0,
+      "VRSK": 10.0,
+      "TPR": 10.0,
+      "DLTR": 10.0,
+      "MPC": 6.0,
+      "ROST": 6.0,
+      "EBAY": 10.0
+    }
+  },
+  "equity": 951.360619,
   "benchmark": {
     "symbol": "SPY",
     "dollars": 1000.0,
     "anchor": 762.989990234375,
     "startSession": "2026-11-04",
-    "value": 958.172164
+    "value": 965.719713
   },
   "curve": [
     {
@@ -257,11 +299,16 @@
       "session": "2026-12-22",
       "equity": 949.273503,
       "spy": 958.172164
+    },
+    {
+      "session": "2026-12-23",
+      "equity": 951.360619,
+      "spy": 965.719713
     }
   ],
   "rebalances": 7,
   "lastRebalanceSession": "2026-12-17",
-  "sessionsSinceRebalance": 3,
-  "markedAt": "2026-12-22T19:17:30-05:00",
+  "sessionsSinceRebalance": 4,
+  "markedAt": "2026-12-23T19:15:58-05:00",
   "startSession": "2026-11-04"
 }

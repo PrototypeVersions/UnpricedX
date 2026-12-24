@@ -1,40 +1,40 @@
 {
-  "session": "2026-12-22",
-  "startedAt": "2026-12-22T19:09:24-05:00",
+  "session": "2026-12-23",
+  "startedAt": "2026-12-23T19:09:17-05:00",
   "prices": {
     "requested": 1067,
     "new": 0,
-    "refetched": 3,
-    "appended": 1061,
+    "refetched": 0,
+    "appended": 1064,
     "failed": [],
-    "rows": 16997826,
-    "lastDate": "2026-12-22"
+    "rows": 16998890,
+    "lastDate": "2026-12-23"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
       "read": [
-        "2026-12-21"
+        "2026-12-22"
       ],
       "absent": [],
       "pending": [
-        "2026-12-22"
+        "2026-12-23"
       ]
     },
-    "submissions": 30,
+    "submissions": 27,
     "facts": 1,
-    "fundamentalRows": 104353,
-    "at": "2026-12-22T19:17:12-05:00"
+    "fundamentalRows": 104354,
+    "at": "2026-12-23T19:15:42-05:00"
   },
   "coverage": 0.999,
   "llm": {
     "enabled": true,
-    "eligible": 0,
-    "read": 0,
+    "eligible": 2,
+    "read": 2,
     "deferredForTime": 0,
-    "inputTokens": 0,
-    "outputTokens": 0,
+    "inputTokens": 28285,
+    "outputTokens": 634,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
@@ -43,12 +43,12 @@
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-22",
-    "file": "live/snapshots/2026/2026-12-22.json.gz",
-    "sha256": "f375e1f3656e0458240dbc8afba46052ba0ca362a72d27e2d04ff0d75f5ee06b",
-    "prevHash": "091b4d9200ffc24063413ff3e4ec8aea8f695207f003453046b79cceebf2487e",
-    "decidedAt": "2026-12-22T19:17:30-05:00",
-    "entrySession": "2026-12-23"
+    "session": "2026-12-23",
+    "file": "live/snapshots/2026/2026-12-23.json.gz",
+    "sha256": "fccb3b07c0c62f322347c36e97e802bbbb7ff1015a70987ad4a81e94f6e806b5",
+    "prevHash": "f375e1f3656e0458240dbc8afba46052ba0ca362a72d27e2d04ff0d75f5ee06b",
+    "decidedAt": "2026-12-23T19:15:58-05:00",
+    "entrySession": "2026-12-24"
   },
   "trades": 0,
   "status": "published"
