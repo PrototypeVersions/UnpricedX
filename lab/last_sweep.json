@@ -1,6 +1,6 @@
 {
-  "startedAt": "2026-12-19T14:16:46-05:00",
-  "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+  "startedAt": "2026-12-26T14:41:44-05:00",
+  "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,profgrowth,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
   "evaluated": [
     "ridge_all-82743a40",
     "gbm_all-d90c9d52",
@@ -31,35 +31,37 @@
     "factor_book_to_market-eeb0072e",
     "gbm_all_h21-60eeb02c",
     "ridge_all_h21-22dae728",
-    "ens_quality_ind-439d5606",
-    "ens_quality_ind~h21-23b1f553",
+    "ens_quality_growth-a27974fc",
+    "ens_quality_growth~h21-73bc9969",
     "ens_all~h21-ec78b3b4"
   ],
-  "holdout": [],
+  "holdout": [
+    "ens_quality_growth-a27974fc"
+  ],
   "skipped": [],
   "nullControls": [
     {
-      "at": "2026-12-19T14:25:36-05:00",
+      "at": "2026-12-26T14:54:33-05:00",
       "spec": "ridge_all",
-      "seed": 1797708320,
-      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
-      "icMean": -0.0009568695777672875,
-      "icT": -1.7955061653444513,
-      "netAnnual": -0.024409746751189232,
+      "seed": 1798314850,
+      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,profgrowth,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": -0.0005900640262966954,
+      "icT": -1.1254139727871137,
+      "netAnnual": -0.06295005977153778,
       "passed": false
     },
     {
-      "at": "2026-12-19T14:25:52-05:00",
+      "at": "2026-12-26T14:54:55-05:00",
       "spec": "gbm_all",
-      "seed": 1797708320,
-      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
-      "icMean": -0.00015635955625427868,
-      "icT": -0.29423025831983735,
-      "netAnnual": -0.07487096637487411,
+      "seed": 1798314850,
+      "dataSig": "cashprof,events,fundamentals,leadlag,liquidity,momentum,news,profgrowth,qualityind,residmom,residual,reversal,risk,seasonal,tugofwar,turnover,valuation",
+      "icMean": 0.00018314757865794707,
+      "icT": 0.333303581622666,
+      "netAnnual": -0.08373378217220306,
       "passed": false
     }
   ],
-  "finishedAt": "2026-12-19T14:27:11-05:00",
-  "minutes": 12.5,
+  "finishedAt": "2026-12-26T14:56:41-05:00",
+  "minutes": 18.0,
   "champion": "ens_quality-fecc5902"
 }
