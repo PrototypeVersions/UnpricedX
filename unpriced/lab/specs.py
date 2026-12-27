@@ -15,6 +15,7 @@ from pathlib import Path
 from ..config import paths
 from ..features.library import REGISTRY
 from ..util import read_json
+from ..models import _set_horizon
 
 PRICE = ["momentum", "reversal", "risk", "liquidity"]
 ALL = PRICE + ["events", "fundamentals", "valuation"]
@@ -77,7 +78,7 @@ def neighbors(best: dict, available: list[str] | None = None) -> list[dict]:
         if best.get("horizon") != h:
             s = _child(best, f"h{h}", horizon=h)
             for m in s.get("members", []):
-                m["horizon"] = h
+                _set_horizon(m, h)
             out.append(s)
     if best["kind"] == "gbm":
         base = best.get("params", {})

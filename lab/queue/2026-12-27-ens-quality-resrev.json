@@ -1,0 +1,55 @@
+{
+ "name": "ens_quality_resrev",
+ "kind": "ensemble",
+ "horizon": 5,
+ "members": [
+  {
+   "name": "ens_quality",
+   "kind": "ensemble",
+   "horizon": 5,
+   "members": [
+    {
+     "name": "factor_cbop_assets",
+     "kind": "factor",
+     "factor": "cbop_assets",
+     "sign": 1,
+     "horizon": 5
+    },
+    {
+     "name": "factor_gp_assets",
+     "kind": "factor",
+     "factor": "gp_assets",
+     "sign": 1,
+     "horizon": 5
+    },
+    {
+     "name": "factor_accruals",
+     "kind": "factor",
+     "factor": "accruals",
+     "sign": -1,
+     "horizon": 5
+    },
+    {
+     "name": "factor_issuance",
+     "kind": "factor",
+     "factor": "issuance",
+     "sign": -1,
+     "horizon": 5
+    }
+   ]
+  },
+  {
+   "name": "factor_resid_rev_1m",
+   "kind": "factor",
+   "factor": "resid_rev_1m",
+   "sign": -1,
+   "horizon": 5
+  }
+ ],
+ "weights": [
+  1.0,
+  1.0
+ ],
+ "notes": "Hypothesis: an equal-weight, fixed-sign blend of the champion's quality composite (ens_quality, nested unchanged: cbop_assets, gp_assets, -accruals, -issuance) and short-term residual reversal (resid_rev_1m with its literature sign, -1) earns more after costs than either part, because the two signals are close to unrelated and the trades needed to rebalance them partly cancel. Evidence here: the slow quality composite is the only model that passes every gate, but with a thin IC (dev IC 0.0076, t 3.69 vs bar ~3.55; holdout t 2.42 vs 2.39; negative holdout IC in 2025) at ~3% turnover; its variants failed (industry-relative, 2026-12-19, on PSR; +profit growth, 2026-12-26, passed development at t 4.11 but missed the holdout IC bar, t 2.42 vs 2.50). The fast learned models rank much better (dev IC ~0.02, t 5-6; residual reversal is a core input of the best of them, gbm_all_season_residrev) but lose almost all of it to ~77% turnover; the 2026-11-23 rules trial showed that trading the same fast ranks more slowly costs more gross return than it saves, and ens_fast_slow (two learned gbms, 2026-12-05) still turned over 50% for +0.4%/yr net. The untried lever: anchor a fast, fixed-sign signal to a slow, fixed-sign one that is profitable after costs on its own. Literature: DeMiguel, Martin-Utrera, Nogales & Uppal (2020, RFS 33(5):2180-2222): 'combining characteristics reduces transaction costs because the trades in the underlying stocks required to rebalance different characteristics often cancel out'; with costs the number of jointly significant characteristics rises from 6 to 15. Da, Liu & Schaumburg (2014, Management Science 60(3):658-674): of the components of short-term reversal only the residual (reaction to non-fundamental price moves) is significant, and a residual strategy earns about three times the standard reversal's risk-adjusted return (1982-2009). Blitz, Huij, Lansdorp & Verbeek (2013, Journal of Financial Markets 16(3):477-504): residual reversal is less risky than total-return reversal and remains profitable after costs. Asness, Moskowitz & Pedersen (2013, JF 68(3):929-985): combining weakly or negatively correlated signals gives a much higher Sharpe ratio than its parts. Why residual rather than industry-adjusted reversal (factor_ind_rel_1m, which has a positive-net dev record here): chosen on the literature above, not on that record, to avoid picking the partner on its backtest; resid_rev_1m has no stand-alone factor record in the ledger. Construction fixed in advance: two blocks with equal weight, each z-scored by date (the inner composite exactly as the champion computes it), missing counted as neutral; nothing fitted. Stated risk: half the weight on a fast signal raises turnover from ~3% to perhaps 25-40% per rebalance, and the extra costs could exceed the gain. Success: development gate passed (IC t above the bar, PSR(net) >= 0.95, positive net long-short) with net long-short above ens_quality's on the same data and turnover below 40%. Failure: PSR below 0.95, or net long-short at or below ens_quality's (the reversal block's costs outweigh the netting). Whatever the result, the weights, the reversal measure and the composite members are not changed on these numbers; a different blend needs its own entry.",
+ "proposedBy": "ai-research-2026-12-27"
+}

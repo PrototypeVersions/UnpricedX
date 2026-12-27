@@ -405,3 +405,29 @@ here some of the quality premium is industry-level. As promised, it is not re-tu
 - **New family**, so no existing model's features change. The data signature gains `profgrowth`, so the next sweep re-scores
   the pre-registered specs on it (re-scores, not trials) and gives the champion its usual holdout look.
 - **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.
+
+## 2026-12-26 (result): `ens_quality_growth` passed development, failed the holdout
+Recorded by the weekly research session of 2026-12-27 from `lab/ledger.jsonl` (2026-12-26 sweep, 131 trials at its
+evaluation, IC bar 3.55). Development: IC 0.0085, t 4.11 (above `ens_quality`'s 3.69 of 2026-12-13), net long-short +3.1% a year,
+PSR 0.96, turnover 4%, so its stated success criteria were met. Holdout (4th look this period): IC 0.0111, t 2.42 below the holdout
+bar 2.50; net long-short positive (+5.6%). It does not run live; `ens_quality` stays champion. As promised, it is not re-tuned.
+
+## 2026-12-27: quality + residual-reversal blend (proposal, PR from the weekly research session)
+- **What.** One queued spec, `ens_quality_resrev`: an ensemble with two equally weighted blocks, (1) the champion `ens_quality`
+  nested unchanged (`cbop_assets`, `gp_assets`, −`accruals`, −`issuance`) and (2) `resid_rev_1m` with its literature sign (−1).
+  Each block is z-scored by date; nothing is fitted. No new feature, so the data signature does not change and no re-scores are
+  triggered. One new trial.
+- **Why.** The binding problem is unchanged: the slow quality composite survives costs but has a thin IC (it and both of its
+  variants sit right at the gates), while the fast models rank much better but lose the edge to ~77% turnover; slowing the fast
+  ranks (2026-11-23 rules) and blending two learned gbms (`ens_fast_slow`) did not fix that. Combining characteristics lowers
+  costs because rebalancing trades cancel out (DeMiguel, Martín-Utrera, Nogales & Uppal 2020, RFS); the residual part is the only
+  significant part of short-term reversal (Da, Liu & Schaumburg 2014, MS; Blitz, Huij, Lansdorp & Verbeek 2013, JFM).
+- **Partner chosen on the literature, not on a backtest**: `factor_ind_rel_1m` has a positive-net development record here and was
+  deliberately not used; `resid_rev_1m` has no stand-alone record. Weights are fixed at 1:1; success/failure criteria are in the spec.
+- **Bug fix (lab, no effect on any existing model).** `with_horizon` and the sweep's horizon neighbour set the horizon only one
+  level deep, so the h21 neighbour of a nested ensemble would have kept h5 inner members (a learned inner member would then have
+  trained on the wrong target). Both now recurse. Flat ensembles (`ens_all`, `ens_quality`, all ledger specs so far) get exactly the
+  same specs as before (regression test in `tests/test_research_2026_12_27.py`).
+- **Hub.** This session had no access to PrototypeVersions/UnpricedHub or UnpricedZ, so Hub notes, Risk Lab exports, the Hub/lab
+  score comparison and `docs/HUB_SITE_PLAN.md` were not handled this week.
+- **Not changed:** gates, eras, promotion, portfolio rules, holdout, any frozen file.
