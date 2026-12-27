@@ -212,9 +212,14 @@ def calibrate(oos: pd.DataFrame, h: int, n_bins: int = 10) -> Calibration:
     return Calibration([float(x) for x in grid], [float(round(p, 5)) for p in probs], [float(round(e, 6)) for e in excess])
 
 
-def with_horizon(spec: dict, h: int) -> dict:
-    s = copy.deepcopy(spec)
+def _set_horizon(s: dict, h: int) -> None:
+    """Set the horizon of a spec and of every member at any depth (nested ensembles included)."""
     s["horizon"] = h
     for m in s.get("members", []):
-        m["horizon"] = h
+        _set_horizon(m, h)
+
+
+def with_horizon(spec: dict, h: int) -> dict:
+    s = copy.deepcopy(spec)
+    _set_horizon(s, h)
     return s
