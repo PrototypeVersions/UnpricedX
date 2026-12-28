@@ -1,40 +1,40 @@
 {
-  "session": "2026-12-24",
-  "startedAt": "2026-12-24T19:09:37-05:00",
+  "session": "2026-12-28",
+  "startedAt": "2026-12-28T18:03:10-05:00",
   "prices": {
     "requested": 1066,
     "new": 0,
-    "refetched": 5,
-    "appended": 1057,
+    "refetched": 0,
+    "appended": 1061,
     "failed": [],
-    "rows": 16999952,
-    "lastDate": "2026-12-24"
+    "rows": 17031673,
+    "lastDate": "2026-12-28"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
-      "read": [
-        "2026-12-23"
+      "read": [],
+      "absent": [
+        "2026-12-24",
+        "2026-12-25"
       ],
-      "absent": [],
       "pending": [
-        "2026-12-24"
+        "2026-12-28"
       ]
     },
-    "submissions": 23,
-    "facts": 1,
-    "fundamentalRows": 104354,
-    "at": "2026-12-24T19:21:45-05:00"
+    "submissions": 0,
+    "facts": 0,
+    "at": "2026-12-28T18:05:24-05:00"
   },
-  "coverage": 1.0,
+  "coverage": 0.999,
   "llm": {
     "enabled": true,
-    "eligible": 0,
-    "read": 0,
+    "eligible": 1,
+    "read": 1,
     "deferredForTime": 0,
-    "inputTokens": 0,
-    "outputTokens": 0,
+    "inputTokens": 8313,
+    "outputTokens": 283,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
@@ -43,12 +43,12 @@
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-24",
-    "file": "live/snapshots/2026/2026-12-24.json.gz",
-    "sha256": "f59d25788a2538783bf5a0addeb841e6bb819af76e77ce45ec61b9e18b6bb2c2",
-    "prevHash": "fccb3b07c0c62f322347c36e97e802bbbb7ff1015a70987ad4a81e94f6e806b5",
-    "decidedAt": "2026-12-24T19:22:07-05:00",
-    "entrySession": "2026-12-28"
+    "session": "2026-12-28",
+    "file": "live/snapshots/2026/2026-12-28.json.gz",
+    "sha256": "57fee28c691c6df014aeb3c4c8c04b00c3124a38e3b8113333b188f43c16cd67",
+    "prevHash": "f59d25788a2538783bf5a0addeb841e6bb819af76e77ce45ec61b9e18b6bb2c2",
+    "decidedAt": "2026-12-28T18:05:43-05:00",
+    "entrySession": "2026-12-29"
   },
   "trades": 0,
   "status": "published"
