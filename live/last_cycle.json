@@ -1,40 +1,40 @@
 {
-  "session": "2026-12-28",
-  "startedAt": "2026-12-28T18:03:10-05:00",
+  "session": "2026-12-29",
+  "startedAt": "2026-12-29T19:09:33-05:00",
   "prices": {
-    "requested": 1066,
-    "new": 0,
-    "refetched": 0,
-    "appended": 1061,
+    "requested": 1065,
+    "new": 2,
+    "refetched": 4,
+    "appended": 1056,
     "failed": [],
-    "rows": 17031673,
-    "lastDate": "2026-12-28"
+    "rows": 17025568,
+    "lastDate": "2026-12-29"
   },
   "sec": {
     "enabled": true,
     "mode": "daily",
     "indexDays": {
-      "read": [],
-      "absent": [
-        "2026-12-24",
-        "2026-12-25"
-      ],
-      "pending": [
+      "read": [
         "2026-12-28"
+      ],
+      "absent": [],
+      "pending": [
+        "2026-12-29"
       ]
     },
-    "submissions": 0,
-    "facts": 0,
-    "at": "2026-12-28T18:05:24-05:00"
+    "submissions": 13,
+    "facts": 1,
+    "fundamentalRows": 104328,
+    "at": "2026-12-29T19:16:01-05:00"
   },
-  "coverage": 0.999,
+  "coverage": 1.0,
   "llm": {
     "enabled": true,
-    "eligible": 1,
-    "read": 1,
+    "eligible": 0,
+    "read": 0,
     "deferredForTime": 0,
-    "inputTokens": 8313,
-    "outputTokens": 283,
+    "inputTokens": 0,
+    "outputTokens": 0,
     "model": "claude-haiku-5-5",
     "promptVersion": "guidance-1"
   },
@@ -43,12 +43,12 @@
     "events": []
   },
   "snapshot": {
-    "session": "2026-12-28",
-    "file": "live/snapshots/2026/2026-12-28.json.gz",
-    "sha256": "57fee28c691c6df014aeb3c4c8c04b00c3124a38e3b8113333b188f43c16cd67",
-    "prevHash": "f59d25788a2538783bf5a0addeb841e6bb819af76e77ce45ec61b9e18b6bb2c2",
-    "decidedAt": "2026-12-28T18:05:43-05:00",
-    "entrySession": "2026-12-29"
+    "session": "2026-12-29",
+    "file": "live/snapshots/2026/2026-12-29.json.gz",
+    "sha256": "e5cdd1fc907845bb207b988df51cb0d8beca49ec1ad9cf0001ddc7acc452daeb",
+    "prevHash": "57fee28c691c6df014aeb3c4c8c04b00c3124a38e3b8113333b188f43c16cd67",
+    "decidedAt": "2026-12-29T19:16:15-05:00",
+    "entrySession": "2026-12-30"
   },
   "trades": 0,
   "status": "published"
