@@ -6,81 +6,123 @@
       "dollars": 95.88425559185004,
       "anchor": 118.30500030517578,
       "entrySession": "2026-11-18",
-      "lastValue": 80.359761,
-      "lastPrice": 98.860001
+      "lastValue": 77.498475,
+      "lastPrice": 95.339996
     },
     "TPR": {
       "dollars": 93.55417646846331,
       "anchor": 119.08000183105469,
       "entrySession": "2026-12-17",
-      "lastValue": 105.142387,
-      "lastPrice": 133.830002
+      "lastValue": 104.026777,
+      "lastPrice": 132.410004
     },
     "ROST": {
       "dollars": 92.05039452064689,
       "anchor": 203.75,
       "entrySession": "2026-12-03",
-      "lastValue": 89.587496,
-      "lastPrice": 197.850006
+      "lastValue": 88.844896,
+      "lastPrice": 196.210007
     },
     "HUBS": {
       "dollars": 93.55417646846331,
       "anchor": 162.47999572753906,
       "entrySession": "2026-12-17",
-      "lastValue": 91.73469,
-      "lastPrice": 159.320007
+      "lastValue": 91.458305,
+      "lastPrice": 158.839996
     },
     "ADBE": {
       "dollars": 92.05039452064689,
       "anchor": 215.66000366210938,
       "entrySession": "2026-12-03",
-      "lastValue": 87.50464,
-      "lastPrice": 205.009995
+      "lastValue": 86.130243,
+      "lastPrice": 201.789993
     },
     "VRSN": {
       "dollars": 93.55417646846331,
       "anchor": 326.4800109863281,
       "entrySession": "2026-12-17",
-      "lastValue": 100.050352,
-      "lastPrice": 349.149994
+      "lastValue": 100.709432,
+      "lastPrice": 351.450012
     },
     "VRSK": {
       "dollars": 93.55417646846331,
       "anchor": 203.94000244140625,
       "entrySession": "2026-12-17",
-      "lastValue": 98.545203,
-      "lastPrice": 214.820007
+      "lastValue": 98.306659,
+      "lastPrice": 214.300003
     },
     "DLTR": {
       "dollars": 93.55417646846331,
       "anchor": 146.02000427246094,
       "entrySession": "2026-12-17",
-      "lastValue": 96.834528,
-      "lastPrice": 151.139999
+      "lastValue": 95.70691,
+      "lastPrice": 149.380005
     },
     "MPC": {
       "dollars": 90.57685180803259,
       "anchor": 361.9100036621094,
       "entrySession": "2026-12-10",
-      "lastValue": 94.245877,
-      "lastPrice": 376.570007
+      "lastValue": 94.135756,
+      "lastPrice": 376.130005
     },
     "LULU": {
       "dollars": 93.55417646846331,
       "anchor": 90.5,
       "entrySession": "2026-12-17",
-      "lastValue": 101.079859,
-      "lastPrice": 97.779999
+      "lastValue": 101.162561,
+      "lastPrice": 97.860001
     }
   },
-  "pending": null,
-  "equity": 974.223161,
+  "pending": {
+    "model": "ens_quality-fecc5902",
+    "decidedFrom": "2026-12-30",
+    "decidedAt": "2026-12-30T19:12:09-05:00",
+    "executeSession": "2026-12-31",
+    "targets": [
+      "ADBE",
+      "HUBS",
+      "VRSN",
+      "LULU",
+      "VRSK",
+      "TPR",
+      "DLTR",
+      "MPC",
+      "ROST",
+      "EBAY"
+    ],
+    "maxPerSector": 3,
+    "sectors": {
+      "ADBE": 11,
+      "HUBS": 11,
+      "VRSN": 16,
+      "LULU": 0,
+      "VRSK": 11,
+      "TPR": 7,
+      "DLTR": 7,
+      "MPC": 5,
+      "ROST": 7,
+      "EBAY": 10
+    },
+    "costBps": {
+      "ADBE": 6.0,
+      "HUBS": 10.0,
+      "VRSN": 10.0,
+      "LULU": 10.0,
+      "VRSK": 10.0,
+      "TPR": 10.0,
+      "DLTR": 10.0,
+      "MPC": 6.0,
+      "ROST": 6.0,
+      "EBAY": 10.0
+    }
+  },
+  "equity": 967.118382,
   "benchmark": {
     "symbol": "SPY",
     "dollars": 1000.0,
     "anchor": 762.989990234375,
     "startSession": "2026-11-04",
-    "value": 968.126013
+    "value": 959.368693
   },
   "curve": [
     {
@@ -277,11 +319,16 @@
       "session": "2026-12-29",
       "equity": 974.223161,
       "spy": 968.126013
+    },
+    {
+      "session": "2026-12-30",
+      "equity": 967.118382,
+      "spy": 959.368693
     }
   ],
   "rebalances": 8,
   "lastRebalanceSession": "2026-12-24",
-  "sessionsSinceRebalance": 3,
-  "markedAt": "2026-12-29T19:16:16-05:00",
+  "sessionsSinceRebalance": 4,
+  "markedAt": "2026-12-30T19:12:09-05:00",
   "startSession": "2026-11-04"
 }
